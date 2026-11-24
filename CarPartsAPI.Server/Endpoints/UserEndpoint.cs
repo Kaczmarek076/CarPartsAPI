@@ -1,0 +1,31 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Net;
+using System.Text;
+using CarPartsAPI.Server.Model;
+using CarPartsAPI.Server.Repository.PostRepository;
+using CarPartsAPI.Server.Service.Factory.PostFactory;
+
+namespace CarPartsAPI.Server.Endpoints
+{
+    public static class UserEndpoint
+    {
+        public static IEndpointRouteBuilder MapUserEndpoints(this IEndpointRouteBuilder endpoints)
+        {
+            endpoints.MapPost("/test", async (IPostRepository repository, IPostFactory postFactory) =>
+            {
+                repository.AddPost(postFactory.CreatePost("My first post", "This is the content of my first post", DateTime.Now));
+
+                List<Post> posts = repository.GetPosts();
+                foreach (var post in posts)
+                {
+                    Console.WriteLine(post.ToString());
+                }
+
+                return Results.Ok("Post created successfully");
+            }).DisableAntiforgery();
+
+            return endpoints;
+        }
+    }
+}

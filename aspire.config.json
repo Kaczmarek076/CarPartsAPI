@@ -1,0 +1,5 @@
+{
+  "appHost": {
+    "path": "CarPartsAPI.AppHost/CarPartsAPI.AppHost.csproj"
+  }
+}
