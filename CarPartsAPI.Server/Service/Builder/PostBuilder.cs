@@ -10,6 +10,7 @@ namespace CarPartsAPI.Server.Service.Builder
     /// </summary>
     internal class PostBuilder
     {
+        private string _Id;
         private string _title;
         private string _content;
         private DateTime _dateTime;
@@ -36,6 +37,12 @@ namespace CarPartsAPI.Server.Service.Builder
         public PostBuilder WithDateTime(DateTime dateTime)
         {
             _dateTime = dateTime;
+            return this;
+        }
+
+        public PostBuilder WithId()
+        {
+            _Id = new Guid().ToString();        
             return this;
         }
         public Post Build()

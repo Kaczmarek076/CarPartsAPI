@@ -1,6 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using MongoDB.Bson.Serialization.Attributes;
 
 namespace CarPartsAPI.Server.Model
 {
@@ -9,13 +7,22 @@ namespace CarPartsAPI.Server.Model
     /// </summary>
     internal class Post
     {
+        [BsonId]
+        [BsonElement("_id")]
+        string _Id { get; set; }
+
+        [BsonElement("title")]
         string _Title { get; set; }
+
+        [BsonElement("content")]
         string _Content { get; set; }
+
+        [BsonElement("dateTime")]
         DateTime _DateTime { get; set; }
 
         public Post(string title, string content, DateTime dateTime)
         {
-            Console.WriteLine("Creating a new post... in model");
+            _Id = Guid.NewGuid().ToString();
             _Title = title;
             _Content = content;
             _DateTime = dateTime;
@@ -23,7 +30,7 @@ namespace CarPartsAPI.Server.Model
 
         public override string ToString()
         {
-            return $"Title: {_Title}, Content: {_Content}, DateTime: {_DateTime}";
+            return $"Id: {_Id}, Title: {_Title}, Content: {_Content}, DateTime: {_DateTime}";
         }
     }
 }

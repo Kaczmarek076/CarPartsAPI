@@ -3,20 +3,33 @@ using System.Collections.Generic;
 using System.Text;
 using CarPartsAPI.Server.Model;
 using CarPartsAPI.Server.Repository.MockDatabase;
+using MongoDB.Driver;
 
 namespace CarPartsAPI.Server.Repository.PostRepository
 {
     internal class PostRepository : IPostRepository
     {
-        private readonly Mockdatabase? _postDatabase = new Mockdatabase();
-        public void AddPost(Post post)
+        private readonly MongoClient _mongoClient;
+        private readonly IMongoDatabase _database;
+        private readonly IMongoCollection<Post> posts;
+
+
+        public PostRepository()
         {
-            _postDatabase.AddPost(post);
+            string _connectionString = "mongodb://localhost:27017";
+            _mongoClient = new MongoClient(_connectionString);
+            _database = _mongoClient.GetDatabase("dbCarParts");
+            posts = _database.GetCollection<Post>("Posts");
+        }
+        
+        public async Task AddPost(Post post)
+        {
+            await posts.InsertOneAsync(post);
         }
 
-        public List<Post> GetPosts()
+        public async Task<List<Post>> GetPosts()
         {
-            return _postDatabase.GetPosts();
+            return await posts.Find(_ => true).ToListAsync();
         }
     }
 }

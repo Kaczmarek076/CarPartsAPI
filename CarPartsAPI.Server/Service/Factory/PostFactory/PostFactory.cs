@@ -14,6 +14,7 @@ namespace CarPartsAPI.Server.Service.Factory.PostFactory
                 .WithTitle(title)
                 .WithContent(content)
                 .WithDateTime(dateTime)
+                .WithId()
                 .Build();
         }
     }

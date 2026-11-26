@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CarPartsAPI.Server.Model;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -6,8 +7,8 @@ namespace CarPartsAPI.Server.Repository.PostRepository
 {
     internal interface IPostRepository
     {
-        public void AddPost(Model.Post post);
+        public Task AddPost(Post post);
 
-        public List<Model.Post> GetPosts();
+        Task<List<Post>> GetPosts();
     }
 }

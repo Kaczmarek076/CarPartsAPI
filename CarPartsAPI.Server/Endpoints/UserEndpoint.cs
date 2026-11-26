@@ -12,18 +12,25 @@ namespace CarPartsAPI.Server.Endpoints
     {
         public static IEndpointRouteBuilder MapUserEndpoints(this IEndpointRouteBuilder endpoints)
         {
-            endpoints.MapPost("/test", async (IPostRepository repository, IPostFactory postFactory) =>
+            endpoints.MapPost("/testPost", async (IPostRepository repository, IPostFactory postFactory) =>
             {
-                repository.AddPost(postFactory.CreatePost("My first post", "This is the content of my first post", DateTime.Now));
+                await repository.AddPost(postFactory.CreatePost("My first post", "This is the content of my first post", DateTime.Now));
 
-                List<Post> posts = repository.GetPosts();
+                return Results.Ok("Post created successfully");
+            }).DisableAntiforgery();
+
+
+
+            endpoints.MapGet("/testGet", async (IPostRepository repository) =>
+            {
+                List<Post> posts = await repository.GetPosts();
                 foreach (var post in posts)
                 {
                     Console.WriteLine(post.ToString());
                 }
+                return Results.Ok("Post retrieved successfully");
+            });
 
-                return Results.Ok("Post created successfully");
-            }).DisableAntiforgery();
 
             return endpoints;
         }
