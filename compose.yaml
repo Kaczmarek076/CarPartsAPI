@@ -14,7 +14,7 @@ services:
     ports:
       - "27017:27017"
 
-  streamingservice:
+  carPartsAPI:
     build:
       context: .
       dockerfile: Dockerfile
