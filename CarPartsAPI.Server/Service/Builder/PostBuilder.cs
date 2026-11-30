@@ -14,6 +14,7 @@ namespace CarPartsAPI.Server.Service.Builder
         private string _title;
         private string _content;
         private DateTime _dateTime;
+        private Product _Product;
 
 
         private PostBuilder() { }
@@ -45,9 +46,15 @@ namespace CarPartsAPI.Server.Service.Builder
             _Id = new Guid().ToString();        
             return this;
         }
+
+        public PostBuilder withProduct(Product product)
+        {
+            _Product = product;
+            return this;
+        }
         public Post Build()
         {
-            return new Post(_title, _content, _dateTime);
+            return new Post(_title, _content, _dateTime, _Product);
         }
     }
 }

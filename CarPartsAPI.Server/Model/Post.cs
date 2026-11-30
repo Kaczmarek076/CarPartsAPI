@@ -20,17 +20,21 @@ namespace CarPartsAPI.Server.Model
         [BsonElement("dateTime")]
         DateTime _DateTime { get; set; }
 
-        public Post(string title, string content, DateTime dateTime)
+        [BsonElement("product")]
+        Product _Product { get; set; }
+
+        public Post(string title, string content, DateTime dateTime, Product product)
         {
             _Id = Guid.NewGuid().ToString();
             _Title = title;
             _Content = content;
             _DateTime = dateTime;
+            _Product = product;
         }
 
         public override string ToString()
         {
-            return $"Id: {_Id}, Title: {_Title}, Content: {_Content}, DateTime: {_DateTime}";
+            return $"Id: {_Id}, Title: {_Title}, Content: {_Content}, DateTime: {_DateTime}, Product: {_Product}";
         }
     }
 }

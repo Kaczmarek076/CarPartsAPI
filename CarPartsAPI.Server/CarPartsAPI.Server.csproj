@@ -17,8 +17,4 @@
     <PackageReference Include="OpenTelemetry.Instrumentation.Http" Version="1.18.0" />
     <PackageReference Include="OpenTelemetry.Instrumentation.Runtime" Version="1.18.0" />
   </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Service\Factory\UserFactory\" />
-  </ItemGroup>
 </Project>

@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace CarPartsAPI.Server.Model.User
+namespace CarPartsAPI.Server.Endpoints.DTO
 {
-    internal abstract class User
+    internal class ProductDTO
     {
     }
 }
