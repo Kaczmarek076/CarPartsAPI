@@ -23,6 +23,7 @@ namespace CarPartsAPI.Server.Repository.PostRepository
         
         public async Task AddPost(Post post)
         {
+            Console.WriteLine(post.ToString);
             await posts.InsertOneAsync(post);
         }
 
