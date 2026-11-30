@@ -17,8 +17,9 @@ namespace CarPartsAPI.Server.Endpoints
         {
             endpoints.MapPost("/testPost", async (IPostRepository repository, IPostFactory postFactory) =>
             {
-                Product testProduct = new Product("Test", 23, ProductState.asNew, "VIN123", "Brand1", "Model1", 2020);
-                await repository.AddPost(postFactory.CreatePost("My first post", "This is the content of my first post", DateTime.Now, testProduct));
+                await repository.AddPost(postFactory.CreatePost
+                    ("My first post", "This is the content of my first post", DateTime.Now, 
+                    "Test", 23, ProductState.asNew, "VIN123", "Brand1", "Model1", 2020));
 
                 return Results.Ok("Post created successfully");
             }).DisableAntiforgery();
