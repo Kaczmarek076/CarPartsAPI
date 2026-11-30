@@ -47,6 +47,14 @@ namespace CarPartsAPI.Server.Endpoints
             });
 
 
+            endpoints.MapPost("/testFlutter{number}", async (string number) =>
+            {
+                Console.WriteLine(number);
+
+                return Results.Ok("Post created successfully");
+            }).DisableAntiforgery();
+
+
             return endpoints;
         }
     }
