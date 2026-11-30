@@ -25,9 +25,10 @@ namespace CarPartsAPI.Server.Repository.LoginRepository
     
         public bool LoginSuccesfull(EmployeeCredentials credentials)
         {
-            var filter = Builders<EmployeeCredentials>.Filter.Eq("Username", credentials._Username) & Builders<EmployeeCredentials>.Filter.Eq("Password", credentials.Password);
-            var result = _credentials.Find(filter).FirstOrDefault();
-            return result != null;
+            //var filter = Builders<EmployeeCredentials>.Filter.Eq("Username", credentials._Username) & Builders<EmployeeCredentials>.Filter.Eq("Password", credentials.Password);
+            //var result = _credentials.Find(filter).FirstOrDefault();
+            //return result != null;
+            return false;
         }
     }
 }

@@ -37,7 +37,7 @@ namespace CarPartsAPI.Server.Endpoints
             });
 
 
-            endpoints.MapGet("/Login/{username}&{password}", async (ILoginRepository loginRepository, string username, string password) =>
+            endpoints.MapGet("/Login/", async (ILoginRepository loginRepository, string username, string password) =>
             {
 
                //if(await loginRepository.LoginSuccesfull(new EmployeeCredentials(username, password)))
@@ -46,7 +46,7 @@ namespace CarPartsAPI.Server.Endpoints
                 return Results.Unauthorized();
             });
 
-
+            
             endpoints.MapPost("/testFlutter{number}", async (string number) =>
             {
                 Console.WriteLine(number);
@@ -55,7 +55,17 @@ namespace CarPartsAPI.Server.Endpoints
             }).DisableAntiforgery();
 
 
+            endpoints.MapPost("/testAvalonia", async (LoginPayload payload) =>
+            {
+                Console.WriteLine(payload.Username);
+                Console.WriteLine(payload.Password);
+
+                return Results.Ok("Post created successfully");
+            }).DisableAntiforgery();
+
             return endpoints;
         }
     }
+    public record LoginPayload(string Username, string Password);
+
 }

@@ -9,6 +9,7 @@ namespace CarPartsAPI.Server.Service.Factory.UserFactory
     {
         public Employee CreateEmployee(string name, string userName, string password)
         {
+            /*
             switch (EmployeeRoles)
             {
                 case EmployeeRoles.Admin:
@@ -20,6 +21,8 @@ namespace CarPartsAPI.Server.Service.Factory.UserFactory
                 default:
                     throw new NotImplementedException("Not Valid Input");
             }
+            */
+            return null;
         }
     }
 }

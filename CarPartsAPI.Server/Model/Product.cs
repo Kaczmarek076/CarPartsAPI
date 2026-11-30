@@ -15,7 +15,7 @@ namespace CarPartsAPI.Server.Model
         string _Name { get; set; }
 
         [BsonElement("productPrice")]
-        double _Price { get; set; }
+        decimal _Price { get; set; }
 
         [BsonElement("productState")]
         ProductState _ProductState { get; set; }
@@ -29,7 +29,7 @@ namespace CarPartsAPI.Server.Model
         [BsonElement("year")]
         int _Year { get; set; }
 
-        public Product(string name, double price, ProductState productState, string vinNumber, string brand, string model, int year)
+        public Product(string name, decimal price, ProductState productState, string vinNumber, string brand, string model, int year)
         {
             _Name = name;
             _Price = price;
