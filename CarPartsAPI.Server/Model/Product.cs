@@ -7,20 +7,25 @@ namespace CarPartsAPI.Server.Model
 {
     internal class Product
     {
-        [BsonElement("productName")]
-        string _Name { get; set; }
-        [BsonElement("productPrice")]
-        double _Price { get; set; }
-        [BsonElement("productState")]
-        ProductState _ProductState { get; set; }
-
         [BsonId]
         [BsonElement("vinNumber")]
         string _VinNumber { get; set; }
+
+        [BsonElement("productName")]
+        string _Name { get; set; }
+
+        [BsonElement("productPrice")]
+        double _Price { get; set; }
+
+        [BsonElement("productState")]
+        ProductState _ProductState { get; set; }
+
         [BsonElement("brand")]
         string _Brand { get; set; }
+
         [BsonElement("model")]
         string _Model { get; set; }
+
         [BsonElement("year")]
         int _Year { get; set; }
 
