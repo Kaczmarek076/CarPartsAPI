@@ -40,5 +40,9 @@ namespace CarPartsAPI.Server.Model
             _Year = year;
         }
 
+        public override string ToString()
+        {
+            return $"Name: {_Name}, Price: {_Price}, State: {_ProductState}, VIN: {_VinNumber}, Brand: {_Brand}, Model: {_Model}, Year: {_Year}";
+        }
     }
 }

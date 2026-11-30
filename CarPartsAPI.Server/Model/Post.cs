@@ -34,7 +34,7 @@ namespace CarPartsAPI.Server.Model
 
         public override string ToString()
         {
-            return $"Id: {_Id}, Title: {_Title}, Content: {_Content}, DateTime: {_DateTime}, Product: {_Product}";
+            return $"Id: {_Id}, Title: {_Title}, Content: {_Content}, DateTime: {_DateTime}, Product: {_Product.ToString}";
         }
     }
 }
