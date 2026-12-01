@@ -23,12 +23,12 @@ namespace CarPartsAPI.Server.Model
         [BsonElement("product")]
         Product _Product { get; set; }
 
-        public Post(string title, string content, DateTime dateTime, Product product)
+        public Post(string title, string content, Product product)
         {
             _Id = Guid.NewGuid().ToString();
             _Title = title;
             _Content = content;
-            _DateTime = dateTime;
+            _DateTime = DateTime.Now;
             _Product = product;
         }
 

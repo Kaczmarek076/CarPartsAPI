@@ -35,9 +35,9 @@ namespace CarPartsAPI.Server.Service.Builder
             _content = content;
             return this;
         }
-        public PostBuilder WithDateTime(DateTime dateTime)
+        public PostBuilder WithDateTime()
         {
-            _dateTime = dateTime;
+            _dateTime = DateTime.Now;
             return this;
         }
 

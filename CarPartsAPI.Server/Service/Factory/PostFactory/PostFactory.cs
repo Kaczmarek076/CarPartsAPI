@@ -7,7 +7,7 @@ namespace CarPartsAPI.Server.Service.Factory.PostFactory
 {
     internal class PostFactory : IPostFactory
     {
-        public Post CreatePost(string title, string content, DateTime dateTime, string productName, 
+        public Post CreatePost(string title, string content, string productName, 
             decimal price, ProductState state, string vin, string brand, string model, int year)
         {
             //Returns the new post using the builder pattern.
@@ -15,7 +15,7 @@ namespace CarPartsAPI.Server.Service.Factory.PostFactory
                 .WithId()
                 .WithTitle(title)
                 .WithContent(content)
-                .WithDateTime(dateTime)
+                .WithDateTime()
                 .withProduct(Builder.ProductBuilder.Create()
                     .WithName(productName)
                     .WithPrice(price)

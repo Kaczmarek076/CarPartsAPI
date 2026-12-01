@@ -1,13 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Net;
-using System.Text;
-using CarPartsAPI.Server.Model;
-using CarPartsAPI.Server.Model.User;
-using CarPartsAPI.Server.Model.Users;
+﻿using CarPartsAPI.Server.Model;
 using CarPartsAPI.Server.Repository.LoginRepository;
 using CarPartsAPI.Server.Repository.PostRepository;
 using CarPartsAPI.Server.Service.Factory.PostFactory;
+using MongoDB.Bson.IO;
 
 namespace CarPartsAPI.Server.Endpoints
 {
@@ -18,7 +13,7 @@ namespace CarPartsAPI.Server.Endpoints
             endpoints.MapPost("/testPost", async (IPostRepository repository, IPostFactory postFactory) =>
             {
                 await repository.AddPost(postFactory.CreatePost
-                    ("My first post", "This is the content of my first post", DateTime.Now, 
+                    ("My first post", "This is the content of my first post",
                     "Test", 23, ProductState.asNew, "VIN123", "Brand1", "Model1", 2020));
 
                 return Results.Ok("Post created successfully");
@@ -40,13 +35,13 @@ namespace CarPartsAPI.Server.Endpoints
             endpoints.MapGet("/Login/", async (ILoginRepository loginRepository, string username, string password) =>
             {
 
-               //if(await loginRepository.LoginSuccesfull(new EmployeeCredentials(username, password)))
+                //if(await loginRepository.LoginSuccesfull(new EmployeeCredentials(username, password)))
                 return Results.Ok("Login successful");
 
                 return Results.Unauthorized();
             });
 
-            
+
             endpoints.MapPost("/testFlutter{number}", async (string number) =>
             {
                 Console.WriteLine(number);
