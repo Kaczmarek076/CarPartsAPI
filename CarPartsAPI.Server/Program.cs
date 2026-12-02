@@ -12,6 +12,33 @@ builder.Services.AddOpenApi();
 builder.Services.AddSingleton<IPostRepository, PostRepository>();
 builder.Services.AddSingleton<IPostFactory, PostFactory>();
 
+const String AuthScheme = "token";
+
+builder.Services.AddAuthentication(AuthScheme)
+    .AddCookie(AuthScheme, Options =>
+    {
+        Options.ExpireTimeSpan = TimeSpan.FromMinutes(20);
+        Options.SlidingExpiration = true;
+    });
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("standard", pb =>
+    {
+        pb.RequireAuthenticatedUser()
+          .AddAuthenticationSchemes(AuthScheme)
+          .RequireClaim("user_type", "standard");
+    });
+
+    options.AddPolicy("admin", pb =>
+    {
+        pb.RequireAuthenticatedUser()
+          .AddAuthenticationSchemes(AuthScheme)
+          .RequireClaim("user_type", "admin");
+    });
+});
+
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
