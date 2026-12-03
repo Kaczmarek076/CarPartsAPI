@@ -6,7 +6,7 @@ using CarPartsAPI.Server.Repository.LoginRepository;
 var builder = WebApplication.CreateBuilder(args);
 
 
-// Add services to the container.
+// Add services to the container.   
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
@@ -38,6 +38,33 @@ builder.Services.AddCors(options =>
 });
 
 //-----------------------------------------------
+
+
+const String AuthScheme = "token";
+
+builder.Services.AddAuthentication(AuthScheme)
+    .AddCookie(AuthScheme, Options =>
+    {
+        Options.ExpireTimeSpan = TimeSpan.FromMinutes(20);
+        Options.SlidingExpiration = true;
+    });
+
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("standard", pb =>
+    {
+        pb.RequireAuthenticatedUser()
+          .AddAuthenticationSchemes(AuthScheme)
+          .RequireClaim("user_type", "standard");
+    });
+
+    options.AddPolicy("admin", pb =>
+    {
+        pb.RequireAuthenticatedUser()
+          .AddAuthenticationSchemes(AuthScheme)
+          .RequireClaim("user_type", "admin");
+    });
+});
 
 var app = builder.Build();
 

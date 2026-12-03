@@ -4,6 +4,7 @@ using CarPartsAPI.Server.Repository.PostRepository;
 using CarPartsAPI.Server.Service.Factory.PostFactory;
 using CarPartsAPI.Server.Endpoints.DTO;
 using MongoDB.Bson.IO;
+using System.Security.Claims;
 
 namespace CarPartsAPI.Server.Endpoints
 {
@@ -11,26 +12,35 @@ namespace CarPartsAPI.Server.Endpoints
     {
         public static IEndpointRouteBuilder MapUserEndpoints(this IEndpointRouteBuilder endpoints)
         {
-            endpoints.MapPost("/testPost", async (IPostRepository repository, IPostFactory postFactory) =>
+            endpoints.MapPost("/testPost", async (IPostRepository repository, IPostFactory postFactory, ClaimsPrincipal user) =>
             {
+                if (!user.Identity.IsAuthenticated)
+                {
+                    return Results.Unauthorized();
+                }
                 await repository.AddPost(postFactory.CreatePost
                     ("My first post", 
                     "Test", 23.99m , ProductState.asNew, "VIN123", "Brand1", "Model1", 2020));
 
                 return Results.Ok("Post created successfully");
-            }).DisableAntiforgery();
+            }).DisableAntiforgery().RequireAuthorization("admin");
 
 
 
-            endpoints.MapGet("/testGet", async (IPostRepository repository) =>
+            endpoints.MapGet("/testGet", async (IPostRepository repository, ClaimsPrincipal user) =>
             {
+                if (!user.Identity.IsAuthenticated)
+                {
+                    return Results.Unauthorized();
+                }
+
                 List<Post> posts = await repository.GetPosts();
                 foreach (var post in posts)
                 {
                     Console.WriteLine(post.ToString());
                 }
                 return Results.Ok("Post retrieved successfully");
-            });
+            }).RequireAuthorization("standard");
 
 
             endpoints.MapGet("/Login/", async (ILoginRepository loginRepository, string username, string password) =>
