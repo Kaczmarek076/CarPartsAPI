@@ -7,7 +7,7 @@ namespace CarPartsAPI.Server.Service.Factory.PostFactory
 {
     internal interface IPostFactory
     {
-        public Post CreatePost(string title, string content, string productName, 
+        public Post CreatePost(string title, string productName, 
             decimal price, ProductState state, string vin, string brand, string model, int year);
     }
 }

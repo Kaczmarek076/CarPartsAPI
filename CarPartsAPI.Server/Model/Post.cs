@@ -14,8 +14,8 @@ namespace CarPartsAPI.Server.Model
         [BsonElement("title")]
         string _Title { get; set; }
 
-        [BsonElement("content")]
-        string _Content { get; set; }
+       //[BsonElement("content")]
+        //string _Content { get; set; }
 
         [BsonElement("dateTime")]
         DateTime _DateTime { get; set; }
@@ -23,18 +23,17 @@ namespace CarPartsAPI.Server.Model
         [BsonElement("product")]
         Product _Product { get; set; }
 
-        public Post(string title, string content, Product product)
+        public Post(string title, Product product)
         {
             _Id = Guid.NewGuid().ToString();
             _Title = title;
-            _Content = content;
             _DateTime = DateTime.Now;
             _Product = product;
         }
 
         public override string ToString()
         {
-            return $"Id: {_Id}, Title: {_Title}, Content: {_Content}, DateTime: {_DateTime}, Product: {_Product.ToString}";
+            return $"Id: {_Id}, Title: {_Title}, DateTime: {_DateTime}, Product: {_Product}";
         }
     }
 }

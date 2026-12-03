@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
 
 namespace CarPartsAPI.Server.Model
@@ -15,6 +16,7 @@ namespace CarPartsAPI.Server.Model
         string _Name { get; set; }
 
         [BsonElement("productPrice")]
+        //[BsonRepresentation(BsonType.Decimal128)]  // mongodb version af decimal
         decimal _Price { get; set; }
 
         [BsonElement("productState")]

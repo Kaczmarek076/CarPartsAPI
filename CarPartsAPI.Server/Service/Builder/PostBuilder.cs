@@ -12,7 +12,7 @@ namespace CarPartsAPI.Server.Service.Builder
     {
         private string _Id;
         private string _title;
-        private string _content;
+        //private string _content;
         private DateTime _dateTime;
         private Product _Product;
 
@@ -30,11 +30,13 @@ namespace CarPartsAPI.Server.Service.Builder
             return this;
         }
 
-        public PostBuilder WithContent(string content)
-        {
-            _content = content;
-            return this;
-        }
+       // public PostBuilder WithContent(string content)
+        //{
+          //  _content = content;
+            //return this;
+        //}
+        
+        
         public PostBuilder WithDateTime()
         {
             _dateTime = DateTime.Now;
@@ -54,7 +56,7 @@ namespace CarPartsAPI.Server.Service.Builder
         }
         public Post Build()
         {
-            return new Post(_title, _content, _dateTime, _Product);
+            return new Post(_title,_Product);
         }
     }
 }

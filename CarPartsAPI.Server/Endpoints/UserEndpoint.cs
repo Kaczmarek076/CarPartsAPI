@@ -2,6 +2,7 @@
 using CarPartsAPI.Server.Repository.LoginRepository;
 using CarPartsAPI.Server.Repository.PostRepository;
 using CarPartsAPI.Server.Service.Factory.PostFactory;
+using CarPartsAPI.Server.Endpoints.DTO;
 using MongoDB.Bson.IO;
 
 namespace CarPartsAPI.Server.Endpoints
@@ -13,8 +14,8 @@ namespace CarPartsAPI.Server.Endpoints
             endpoints.MapPost("/testPost", async (IPostRepository repository, IPostFactory postFactory) =>
             {
                 await repository.AddPost(postFactory.CreatePost
-                    ("My first post", "This is the content of my first post",
-                    "Test", 23, ProductState.asNew, "VIN123", "Brand1", "Model1", 2020));
+                    ("My first post", 
+                    "Test", 23.99m , ProductState.asNew, "VIN123", "Brand1", "Model1", 2020));
 
                 return Results.Ok("Post created successfully");
             }).DisableAntiforgery();
@@ -58,7 +59,51 @@ namespace CarPartsAPI.Server.Endpoints
                 return Results.Ok("Post created successfully");
             }).DisableAntiforgery();
 
+            
+            //-------------------------------------------------
+            // Endpoint til oprettelse af et opslag fra Flutter.
+            endpoints.MapPost("/createPost", async (
+                ProductDTO dto,
+                IPostRepository repository,
+                IPostFactory postFactory) =>
+            {
+                // Kontrollerer, om varens stand findes i vores enum.
+                if (!Enum.IsDefined(typeof(ProductState), dto.State))
+                {
+                    return Results.BadRequest("Invalid product state");
+                }
+
+                // Kontrollerer, at prisen ikke er negativ.
+                if (dto.Price < 0)
+                {
+                    return Results.BadRequest("Invalid product price");
+                }
+
+                // Opretter et nyt opslag ved hjælp af vores PostFactory.
+                var post = postFactory.CreatePost(
+                    dto.Title,                // Opslagets overskrift.
+                   // dto.Content,              // Beskrivelse af reservedelen.
+                    dto.Title,                // Reservedelens navn.
+                    dto.Price,                // Prisen som decimal.
+                    (ProductState)dto.State,  // Konverterer int til enum.
+                    dto.Vin,                  // Bilens stelnummer.
+                    dto.Brand,                // Bilens mærke.
+                    dto.Model,                // Bilens model.
+                    dto.Year                  // Bilens årstal.
+                );
+
+                // Gemmer opslaget i MongoDB.
+                await repository.AddPost(post);
+
+                // Sender en besked tilbage til klienten.
+                return Results.Ok("Post created successfully");
+
+            }).DisableAntiforgery();
+            
+            //---------------------------------------------
+            
             return endpoints;
+            
         }
     }
     public record LoginPayload(string Username, string Password);
