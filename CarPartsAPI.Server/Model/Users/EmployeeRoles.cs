@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace CarPartsAPI.Server.Service.Factory.UserFactory
+namespace CarPartsAPI.Server.Model.Users
 {
     enum EmployeeRoles
     {
         Admin,
-        Mechanic
+        Standard
     }
 }

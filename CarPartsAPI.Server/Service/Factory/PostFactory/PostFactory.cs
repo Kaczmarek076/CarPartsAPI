@@ -1,7 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using CarPartsAPI.Server.Model;
+﻿using CarPartsAPI.Server.Model;
+using CarPartsAPI.Server.Service.Builder;
 
 namespace CarPartsAPI.Server.Service.Factory.PostFactory
 {
@@ -11,12 +9,12 @@ namespace CarPartsAPI.Server.Service.Factory.PostFactory
             decimal price, ProductState state, string vin, string brand, string model, int year)
         {
             //Returns the new post using the builder pattern.
-            return Builder.PostBuilder.Create()
+            return PostBuilder.Create()
                 .WithId()
                 .WithTitle(title)
                 //.WithContent(content)
                 .WithDateTime()
-                .withProduct(Builder.ProductBuilder.Create()
+                .withProduct(ProductBuilder.Create()
                     .WithName(productName)
                     .WithPrice(price)
                     .WithState(state)

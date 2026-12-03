@@ -29,13 +29,6 @@ namespace CarPartsAPI.Server.Service.Builder
             _title = title;
             return this;
         }
-
-       // public PostBuilder WithContent(string content)
-        //{
-          //  _content = content;
-            //return this;
-        //}
-        
         
         public PostBuilder WithDateTime()
         {

@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using CarPartsAPI.Server.Model;
+﻿using CarPartsAPI.Server.Model.User;
 using CarPartsAPI.Server.Model.Users;
 using MongoDB.Driver;
 
@@ -11,7 +8,7 @@ namespace CarPartsAPI.Server.Repository.LoginRepository
     {
         private readonly MongoClient _mongoClient;
         private readonly IMongoDatabase _database;
-        private readonly IMongoCollection<EmployeeCredentials> _credentials;
+        private readonly IMongoCollection<Employee> employees;
 
 
         public LoginRepository()
@@ -19,16 +16,15 @@ namespace CarPartsAPI.Server.Repository.LoginRepository
             string _connectionString = "mongodb://localhost:27017";
             _mongoClient = new MongoClient(_connectionString);
             _database = _mongoClient.GetDatabase("dbCarParts");
-            _credentials = _database.GetCollection<EmployeeCredentials>("EmployeeCredentials");
+            employees = _database.GetCollection<Employee>("Employees");
         }
 
-    
-        public bool LoginSuccesfull(EmployeeCredentials credentials)
+
+        public async Task<Employee?> LoginSuccesfull(EmployeeCredentials credentials)
         {
-            //var filter = Builders<EmployeeCredentials>.Filter.Eq("Username", credentials._Username) & Builders<EmployeeCredentials>.Filter.Eq("Password", credentials.Password);
-            //var result = _credentials.Find(filter).FirstOrDefault();
-            //return result != null;
-            return false;
+            var filter = Builders<Employee>.Filter.Eq("Credentials.Username", credentials._Username) & Builders<Employee>.Filter.Eq("Credentials.Password", credentials._Password);
+            var result = await employees.Find(filter).FirstOrDefaultAsync();
+            return result;
         }
     }
 }

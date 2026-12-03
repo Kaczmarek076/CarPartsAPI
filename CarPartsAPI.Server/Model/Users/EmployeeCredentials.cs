@@ -1,21 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using MongoDB.Bson.Serialization.Attributes;
 
 namespace CarPartsAPI.Server.Model.Users
 {
     internal class EmployeeCredentials
     {
-        private object username;
-        private object password;
-
-        public EmployeeCredentials(object username, object password)
+        [BsonElement("Username")]
+        public string _Username { get; set; }
+        [BsonElement("Password")]
+        public string _Password { get; set; }
+     
+        public EmployeeCredentials(string username, string password)
         {
-            this.username = username;
-            this.password = password;
+            _Username = username;
+            _Password = password;
         }
 
-        string _Username { get; set; }
-        string _Password { get; set; }
+
     }
 }

@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using CarPartsAPI.Server.Model;
+﻿using CarPartsAPI.Server.Model;
 using MongoDB.Driver;
 
 namespace CarPartsAPI.Server.Repository.PostRepository
@@ -23,7 +20,7 @@ namespace CarPartsAPI.Server.Repository.PostRepository
         
         public async Task AddPost(Post post)
         {
-            Console.WriteLine(post.ToString);
+            Console.WriteLine(post.ToString());
             await posts.InsertOneAsync(post);
         }
 

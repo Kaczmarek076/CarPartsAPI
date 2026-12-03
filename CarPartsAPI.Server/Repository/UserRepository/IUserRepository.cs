@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using CarPartsAPI.Server.Model;
+﻿using CarPartsAPI.Server.Model.User;
 
 namespace CarPartsAPI.Server.Repository.UserRepository
 {
     internal interface IUserRepository
     {
-        Task<List<Post>> GetPosts();
+        Task<List<Employee>> GetEmployees();
+        public Task AddEmployee(Employee employee);
     }
 }

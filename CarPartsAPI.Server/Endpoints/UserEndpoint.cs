@@ -1,10 +1,15 @@
-﻿using CarPartsAPI.Server.Model;
+﻿using CarPartsAPI.Server.Endpoints.DTO;
+using CarPartsAPI.Server.Model;
+using CarPartsAPI.Server.Model.User;
+using CarPartsAPI.Server.Model.Users;
 using CarPartsAPI.Server.Repository.LoginRepository;
 using CarPartsAPI.Server.Repository.PostRepository;
+using CarPartsAPI.Server.Repository.UserRepository;
 using CarPartsAPI.Server.Service.Factory.PostFactory;
-using CarPartsAPI.Server.Endpoints.DTO;
-using MongoDB.Bson.IO;
+using CarPartsAPI.Server.Service.Factory.UserFactory;
+using Microsoft.AspNetCore.Authentication;
 using System.Security.Claims;
+
 
 namespace CarPartsAPI.Server.Endpoints
 {
@@ -19,11 +24,11 @@ namespace CarPartsAPI.Server.Endpoints
                     return Results.Unauthorized();
                 }
                 await repository.AddPost(postFactory.CreatePost
-                    ("My first post", 
-                    "Test", 23.99m , ProductState.asNew, "VIN123", "Brand1", "Model1", 2020));
+                    ("My first post",
+                    "Test", 23.99m, ProductState.asNew, "VIN123", "Brand1", "Model1", 2020));
 
                 return Results.Ok("Post created successfully");
-            }).DisableAntiforgery().RequireAuthorization("admin");
+            }).RequireAuthorization("admin");
 
 
 
@@ -43,14 +48,47 @@ namespace CarPartsAPI.Server.Endpoints
             }).RequireAuthorization("standard");
 
 
-            endpoints.MapGet("/Login/", async (ILoginRepository loginRepository, string username, string password) =>
+            endpoints.MapGet("/Login", async (string username, string password, ILoginRepository loginRepository, HttpContext context) =>
             {
+                // Validate user credentials
+                Employee? employee = await loginRepository.LoginSuccesfull(new EmployeeCredentials(username, password));
 
-                //if(await loginRepository.LoginSuccesfull(new EmployeeCredentials(username, password)))
+                if (employee == null)
+                {
+                    return Results.Unauthorized();
+                }
+
+                // Determine user role
+                string userType = employee._Role == EmployeeRoles.Admin? "admin" : "standard";
+
+                // Create claims
+                var claims = new List<Claim>
+                {
+                    new Claim(ClaimTypes.Name, employee._Credentials._Username),
+                    new Claim("user_type", userType)
+                };
+
+                var identity = new ClaimsIdentity(claims, "token");
+                var principal = new ClaimsPrincipal(identity);
+
+                // Sign in user
+                await context.SignInAsync("token", principal);
+
                 return Results.Ok("Login successful");
-
-                return Results.Unauthorized();
             });
+
+
+            endpoints.MapPost("/TestEmployee", async (IEmployeeFactory employeeFactory, IUserRepository repository) =>
+            {
+                await repository.AddEmployee(employeeFactory.CreateEmployee(
+                    "Standard Employee", EmployeeRoles.Standard,
+                    "doejohn", "password123",
+                    "123 Main St", "Cityville", "12345"));
+
+                return Results.Ok("Employee created successfully");
+            });
+
+
 
 
             endpoints.MapPost("/testFlutter{number}", async (string number) =>
@@ -69,13 +107,8 @@ namespace CarPartsAPI.Server.Endpoints
                 return Results.Ok("Post created successfully");
             }).DisableAntiforgery();
 
-            
-            //-------------------------------------------------
-            // Endpoint til oprettelse af et opslag fra Flutter.
-            endpoints.MapPost("/createPost", async (
-                ProductDTO dto,
-                IPostRepository repository,
-                IPostFactory postFactory) =>
+
+            endpoints.MapPost("/createPost", async (ProductDTO dto, IPostRepository repository, IPostFactory postFactory) =>
             {
                 // Kontrollerer, om varens stand findes i vores enum.
                 if (!Enum.IsDefined(typeof(ProductState), dto.State))
@@ -90,17 +123,8 @@ namespace CarPartsAPI.Server.Endpoints
                 }
 
                 // Opretter et nyt opslag ved hjælp af vores PostFactory.
-                var post = postFactory.CreatePost(
-                    dto.Title,                // Opslagets overskrift.
-                   // dto.Content,              // Beskrivelse af reservedelen.
-                    dto.Title,                // Reservedelens navn.
-                    dto.Price,                // Prisen som decimal.
-                    (ProductState)dto.State,  // Konverterer int til enum.
-                    dto.Vin,                  // Bilens stelnummer.
-                    dto.Brand,                // Bilens mærke.
-                    dto.Model,                // Bilens model.
-                    dto.Year                  // Bilens årstal.
-                );
+                var post = postFactory.CreatePost(dto.Title, dto.Title, dto.Price,
+                    (ProductState)dto.State, dto.Vin, dto.Brand, dto.Model, dto.Year);
 
                 // Gemmer opslaget i MongoDB.
                 await repository.AddPost(post);
@@ -109,12 +133,23 @@ namespace CarPartsAPI.Server.Endpoints
                 return Results.Ok("Post created successfully");
 
             }).DisableAntiforgery();
-            
-            //---------------------------------------------
-            
+
+
+
+            endpoints.MapGet("/logout", async (HttpContext ctx) =>
+            {
+                await ctx.SignOutAsync("token");
+                return Results.Ok("Logout success");
+
+            }).RequireAuthorization("standard");
+
+
+
             return endpoints;
-            
+
         }
+
+
     }
     public record LoginPayload(string Username, string Password);
 
