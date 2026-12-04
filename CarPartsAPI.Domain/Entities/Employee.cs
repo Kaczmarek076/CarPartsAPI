@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using CarPartsAPI.Server.Model.Users;
+using CarPartsAPI.Domain.ValueObjects;
 using MongoDB.Bson.Serialization.Attributes;
 
 namespace CarPartsAPI.Server.Model.User

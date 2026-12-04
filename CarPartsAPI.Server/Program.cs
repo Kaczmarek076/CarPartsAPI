@@ -1,9 +1,8 @@
+using CarPartsAPI.Domain.Factories;
 using CarPartsAPI.Server.Endpoints;
-using CarPartsAPI.Server.Repository.PostRepository;
-using CarPartsAPI.Server.Service.Factory.PostFactory;
-using CarPartsAPI.Server.Repository.LoginRepository;
-using CarPartsAPI.Server.Repository.UserRepository;
-using CarPartsAPI.Server.Service.Factory.UserFactory;
+using CarPartsAPI.Server.Repository;
+using Microsoft.Extensions.Options;
+using MongoDB.Driver;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,6 +20,23 @@ builder.Services.AddSingleton<IEmployeeFactory, EmployeeFactory>();
 
 // Registrerer vores LoginRepository.
 builder.Services.AddSingleton<ILoginRepository, LoginRepository>();
+
+builder.Services.Configure<MongoOptions>(
+    builder.Configuration.GetSection(MongoOptions.SectionName));
+
+builder.Services.AddSingleton<IMongoClient>(sp =>
+{
+    var options = sp.GetRequiredService<IOptions<MongoOptions>>().Value;
+    return new MongoClient(options.ConnectionString);
+});
+
+builder.Services.AddSingleton<IMongoDatabase>(sp =>
+{
+    var options = sp.GetRequiredService<IOptions<MongoOptions>>().Value;
+    return sp.GetRequiredService<IMongoClient>().GetDatabase(options.DatabaseName);
+});
+
+
 
 //---------------------------------------------
 // Registrerer CORS, så vores Flutter-klient

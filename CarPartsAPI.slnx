@@ -1,4 +1,7 @@
 <Solution>
   <Project Path="CarPartsAPI.AppHost/CarPartsAPI.AppHost.csproj" />
+  <Project Path="CarPartsAPI.Application/CarPartsAPI.Application.csproj" />
+  <Project Path="CarPartsAPI.Domain/CarPartsAPI.Domain.csproj" />
+  <Project Path="CarPartsAPI.Infrastructure/CarPartsAPI.Infrastructure.csproj" />
   <Project Path="CarPartsAPI.Server/CarPartsAPI.Server.csproj" />
 </Solution>
