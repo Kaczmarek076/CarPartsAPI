@@ -10,26 +10,28 @@ namespace CarPartsAPI.Server.Model
     {
         [BsonId]
         [BsonElement("vinNumber")]
-        string _VinNumber { get; set; }
+       public string _VinNumber { get; set; }
 
         [BsonElement("productName")]
-        string _Name { get; set; }
+        public string _Name { get; set; }
 
         [BsonElement("productPrice")]
         //[BsonRepresentation(BsonType.Decimal128)]  // mongodb version af decimal
-        decimal _Price { get; set; }
+        public decimal _Price { get; set; }
 
         [BsonElement("productState")]
-        ProductState _ProductState { get; set; }
+        public ProductState _ProductState { get; set; }
 
         [BsonElement("brand")]
-        string _Brand { get; set; }
+        public string _Brand { get; set; }
 
         [BsonElement("model")]
-        string _Model { get; set; }
+        public string _Model { get; set; }
 
         [BsonElement("year")]
-        int _Year { get; set; }
+        public int _Year { get; set; }
+        
+        
 
         public Product(string name, decimal price, ProductState productState, string vinNumber, string brand, string model, int year)
         {

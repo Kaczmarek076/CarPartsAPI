@@ -102,7 +102,29 @@ namespace CarPartsAPI.Server.Endpoints
             
             //---------------------------------------------
             
+            
+            //----------------------NY TIL MVVM-----------------------
+            // Endpoint til at hente alle opslag fra MongoDB.
+            // Benyttes af vores Avalonia-klient.
+            endpoints.MapGet("/getPosts", async (IPostRepository repository) =>
+            {
+                // Henter alle opslag fra MongoDB gennem vores repository.
+                List<Post> posts = await repository.GetPosts();
+
+                // Udskriver alle opslag i API'ets konsol.
+                foreach (var post in posts)
+                {
+                    Console.WriteLine(post.ToString());
+                }
+
+                // Returnerer alle opslag til klienten som JSON.
+                return Results.Ok(posts);
+            });
+
+//---------------------------------------------
+
             return endpoints;
+            
             
         }
     }

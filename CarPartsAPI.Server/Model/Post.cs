@@ -1,5 +1,6 @@
 ﻿using MongoDB.Bson.Serialization.Attributes;
 
+
 namespace CarPartsAPI.Server.Model
 {
     /// <summary>
@@ -9,19 +10,21 @@ namespace CarPartsAPI.Server.Model
     {
         [BsonId]
         [BsonElement("_id")]
-        string _Id { get; set; }
+        public string _Id { get; set; }
 
         [BsonElement("title")]
-        string _Title { get; set; }
+        public string _Title { get; set; }
 
        //[BsonElement("content")]
         //string _Content { get; set; }
 
         [BsonElement("dateTime")]
-        DateTime _DateTime { get; set; }
+       public DateTime _DateTime { get; set; }
 
         [BsonElement("product")]
-        Product _Product { get; set; }
+        public Product _Product { get; set; }
+        
+        //-------------------------------------------------------
 
         public Post(string title, Product product)
         {
