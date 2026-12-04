@@ -24,7 +24,6 @@ namespace CarPartsAPI.Server.Model
         [BsonElement("product")]
         public Product _Product { get; set; }
         
-        //-------------------------------------------------------
 
         public Post(string title, Product product)
         {
