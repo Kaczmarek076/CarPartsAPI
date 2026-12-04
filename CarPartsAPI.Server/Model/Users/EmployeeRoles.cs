@@ -6,7 +6,7 @@ namespace CarPartsAPI.Server.Model.Users
 {
     enum EmployeeRoles
     {
-        Admin,
-        Standard
+        admin,
+        standard
     }
 }

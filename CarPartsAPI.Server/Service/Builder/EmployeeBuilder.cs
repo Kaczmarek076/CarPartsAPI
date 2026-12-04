@@ -50,13 +50,6 @@ namespace CarPartsAPI.Server.Service.Builder
         public Employee Build()
         {
             return new Employee(_Name, _Role, _Credentials, _Address);
-            switch (_Role)
-            {
-                case EmployeeRoles.Admin:
-                    return new Employee(_Name, _Role, _Credentials, _Address);
-                default:
-                    throw new ArgumentException("Invalid employee role");
-            }
         }
     }
 }

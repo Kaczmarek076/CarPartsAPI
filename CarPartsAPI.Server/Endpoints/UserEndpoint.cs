@@ -60,7 +60,7 @@ namespace CarPartsAPI.Server.Endpoints
                 }
 
                 // Determine user role
-                string userType = employee._Role == EmployeeRoles.Admin? "admin" : "standard";
+                string userType = employee._Role == EmployeeRoles.admin? "admin" : "standard";
 
                 // Create claims
                 var claims = new List<Claim>
@@ -82,17 +82,15 @@ namespace CarPartsAPI.Server.Endpoints
             endpoints.MapPost("/TestEmployee", async (IEmployeeFactory employeeFactory, IUserRepository repository) =>
             {
                 await repository.AddEmployee(employeeFactory.CreateEmployee(
-                    "Standard Employee", EmployeeRoles.Standard,
-                    "doejohn", "password123",
+                    "admin Employee", EmployeeRoles.admin,
+                    "john Doe", "password123",
                     "123 Main St", "Cityville", "12345"));
 
                 return Results.Ok("Employee created successfully");
             });
 
 
-
-
-            endpoints.MapPost("/testFlutter{number}", async (string number) =>
+            endpoints.MapPost("/testFlutter", async (string number) =>
             {
                 Console.WriteLine(number);
 
@@ -100,10 +98,10 @@ namespace CarPartsAPI.Server.Endpoints
             }).DisableAntiforgery();
 
 
-            endpoints.MapPost("/testAvalonia", async (LoginPayload payload) =>
+            endpoints.MapPost("/testAvalonia", async (EmployeeCredentials credentials) =>
             {
-                Console.WriteLine(payload.Username);
-                Console.WriteLine(payload.Password);
+                Console.WriteLine(credentials._Username);
+                Console.WriteLine(credentials._Password);
 
                 return Results.Ok("Post created successfully");
             }).DisableAntiforgery();
@@ -152,6 +150,4 @@ namespace CarPartsAPI.Server.Endpoints
 
 
     }
-    public record LoginPayload(string Username, string Password);
-
 }
