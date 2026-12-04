@@ -1,6 +1,7 @@
 ﻿using MongoDB.Bson.Serialization.Attributes;
+using CarPartsAPI.Server.Model.Posts;
 
-namespace CarPartsAPI.Server.Model
+namespace CarPartsAPI.Server.Model.Posts
 {
     /// <summary>
     /// Post model class to define the post 

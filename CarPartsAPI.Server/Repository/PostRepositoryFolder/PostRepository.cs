@@ -1,4 +1,4 @@
-﻿using CarPartsAPI.Server.Model;
+﻿using CarPartsAPI.Server.Model.Posts;
 using MongoDB.Driver;
 
 namespace CarPartsAPI.Server.Repository.PostRepository

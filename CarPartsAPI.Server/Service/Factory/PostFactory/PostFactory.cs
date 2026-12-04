@@ -1,4 +1,5 @@
 ﻿using CarPartsAPI.Server.Model;
+using CarPartsAPI.Server.Model.Posts;
 using CarPartsAPI.Server.Service.Builder;
 
 namespace CarPartsAPI.Server.Service.Factory.PostFactory

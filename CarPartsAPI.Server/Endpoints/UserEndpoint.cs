@@ -1,5 +1,6 @@
 ﻿using CarPartsAPI.Server.Endpoints.DTO;
 using CarPartsAPI.Server.Model;
+using CarPartsAPI.Server.Model.Posts;
 using CarPartsAPI.Server.Model.User;
 using CarPartsAPI.Server.Model.Users;
 using CarPartsAPI.Server.Repository.LoginRepository;

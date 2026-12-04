@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using CarPartsAPI.Server.Model;
+using CarPartsAPI.Server.Model.Posts;
 
 namespace CarPartsAPI.Server.Service.Builder
 {

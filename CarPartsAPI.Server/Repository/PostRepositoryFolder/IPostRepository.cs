@@ -1,9 +1,9 @@
-﻿    using CarPartsAPI.Server.Model;
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
+﻿using CarPartsAPI.Server.Model.Posts;
+using System;
+using System.Collections.Generic;
+using System.Text;
 
-    namespace CarPartsAPI.Server.Repository.PostRepository
+namespace CarPartsAPI.Server.Repository.PostRepository
     {
         internal interface IPostRepository
         {
