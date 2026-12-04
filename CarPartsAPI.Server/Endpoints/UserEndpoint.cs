@@ -25,12 +25,11 @@ namespace CarPartsAPI.Server.Endpoints
                     return Results.Unauthorized();
                 }
                 await repository.AddPost(postFactory.CreatePost
-                    ("My first post",
-                    "Test", 23.99m, ProductState.asNew, "VIN123", "Brand1", "Model1", 2020));
+                    ("My first post","Test", 23.99m, 
+                    ProductState.asNew, "VIN123", "Brand1", "Model1", 2020));
 
                 return Results.Ok("Post created successfully");
-            }).RequireAuthorization("admin");
-
+            });
 
 
             endpoints.MapGet("/testGet", async (IPostRepository repository, ClaimsPrincipal user) =>
