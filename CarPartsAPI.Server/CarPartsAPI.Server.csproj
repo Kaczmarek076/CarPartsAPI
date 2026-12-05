@@ -7,6 +7,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Model\**" />
+    <Content Remove="Model\**" />
+    <EmbeddedResource Remove="Model\**" />
+    <None Remove="Model\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
     <PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="10.10.0" />
     <PackageReference Include="Microsoft.Extensions.ServiceDiscovery" Version="10.10.0" />
@@ -21,5 +28,6 @@
   <ItemGroup>
     <ProjectReference Include="..\CarPartsAPI.Application\CarPartsAPI.Application.csproj" />
     <ProjectReference Include="..\CarPartsAPI.Infrastructure\CarPartsAPI.Infrastructure.csproj" />
+
   </ItemGroup>
 </Project>
