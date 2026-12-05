@@ -1,8 +1,7 @@
-﻿using CarPartsAPI.Server.Model.User;
-using CarPartsAPI.Server.Model.Users;
+﻿
 using MongoDB.Driver;
 
-namespace CarPartsAPI.Server.Repository.LoginRepository
+namespace CarPartsAPI.Infrastructure.Persistence
 {
     internal class LoginRepository : ILoginRepository
     {

@@ -1,39 +1,20 @@
-﻿using MongoDB.Bson.Serialization.Attributes;
+﻿
 
-namespace CarPartsAPI.Server.Model
+namespace CarPartsAPI.Domain.Entities
 {
-    /// <summary>
-    /// Post model class to define the post 
-    /// </summary>
-    internal class Post
+    public class Post
     {
-        [BsonId]
-        [BsonElement("_id")]
-        string _Id { get; set; }
+        public string _Id { get; set; }
+        public string _Title { get; set; }
+        public DateTime _DateTime { get; set; }
+        public Product _Product { get; set; }
 
-        [BsonElement("title")]
-        string _Title { get; set; }
-
-       //[BsonElement("content")]
-        //string _Content { get; set; }
-
-        [BsonElement("dateTime")]
-        DateTime _DateTime { get; set; }
-
-        [BsonElement("product")]
-        Product _Product { get; set; }
-
-        public Post(string title, Product product)
+        public Post(string id, string title, DateTime dateTime, Product product)
         {
-            _Id = Guid.NewGuid().ToString();
+            _Id = id;
             _Title = title;
-            _DateTime = DateTime.Now;
+            _DateTime = dateTime;
             _Product = product;
-        }
-
-        public override string ToString()
-        {
-            return $"Id: {_Id}, Title: {_Title}, DateTime: {_DateTime}, Product: {_Product}";
         }
     }
 }

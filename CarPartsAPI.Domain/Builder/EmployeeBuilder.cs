@@ -1,7 +1,10 @@
-﻿using CarPartsAPI.Server.Model.User;
-using CarPartsAPI.Server.Model.Users;
+﻿
 
-namespace CarPartsAPI.Server.Service.Builder
+using CarPartsAPI.Domain.Entities;
+using CarPartsAPI.Domain.Enums;
+using CarPartsAPI.Domain.ValueObjects;
+
+namespace CarPartsAPI.Domain.Builder
 {
     internal class EmployeeBuilder
     {
@@ -49,14 +52,7 @@ namespace CarPartsAPI.Server.Service.Builder
         }
         public Employee Build()
         {
-            return new Employee(_Name, _Role, _Credentials, _Address);
-            switch (_Role)
-            {
-                case EmployeeRoles.Admin:
-                    return new Employee(_Name, _Role, _Credentials, _Address);
-                default:
-                    throw new ArgumentException("Invalid employee role");
-            }
+            return new Employee(_Id, _Name, _Role, _Credentials, _Address);
         }
     }
 }

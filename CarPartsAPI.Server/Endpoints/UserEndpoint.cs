@@ -1,12 +1,5 @@
-﻿using CarPartsAPI.Server.Endpoints.DTO;
-using CarPartsAPI.Server.Model;
-using CarPartsAPI.Server.Model.User;
-using CarPartsAPI.Server.Model.Users;
-using CarPartsAPI.Server.Repository.LoginRepository;
-using CarPartsAPI.Server.Repository.PostRepository;
-using CarPartsAPI.Server.Repository.UserRepository;
-using CarPartsAPI.Server.Service.Factory.PostFactory;
-using CarPartsAPI.Server.Service.Factory.UserFactory;
+﻿
+using CarPartsAPI.Application.UseCases;
 using Microsoft.AspNetCore.Authentication;
 using System.Security.Claims;
 
@@ -17,19 +10,12 @@ namespace CarPartsAPI.Server.Endpoints
     {
         public static IEndpointRouteBuilder MapUserEndpoints(this IEndpointRouteBuilder endpoints)
         {
-            endpoints.MapPost("/testPost", async (IPostRepository repository, IPostFactory postFactory, ClaimsPrincipal user) =>
+            endpoints.MapPost("/testPost", async (CreatePost createPost, PostDTO dto) =>
             {
-                if (!user.Identity.IsAuthenticated)
-                {
-                    return Results.Unauthorized();
-                }
-                await repository.AddPost(postFactory.CreatePost
-                    ("My first post",
-                    "Test", 23.99m, ProductState.asNew, "VIN123", "Brand1", "Model1", 2020));
+                await createPost.Execute(dto, repository, postFactory);
 
                 return Results.Ok("Post created successfully");
-            }).RequireAuthorization("admin");
-
+            });
 
 
             endpoints.MapGet("/testGet", async (IPostRepository repository, ClaimsPrincipal user) =>
@@ -59,7 +45,7 @@ namespace CarPartsAPI.Server.Endpoints
                 }
 
                 // Determine user role
-                string userType = employee._Role == EmployeeRoles.Admin? "admin" : "standard";
+                string userType = employee._Role == EmployeeRoles.admin? "admin" : "standard";
 
                 // Create claims
                 var claims = new List<Claim>
@@ -81,17 +67,15 @@ namespace CarPartsAPI.Server.Endpoints
             endpoints.MapPost("/TestEmployee", async (IEmployeeFactory employeeFactory, IUserRepository repository) =>
             {
                 await repository.AddEmployee(employeeFactory.CreateEmployee(
-                    "Standard Employee", EmployeeRoles.Standard,
-                    "doejohn", "password123",
+                    "admin Employee", EmployeeRoles.admin,
+                    "john Doe", "password123",
                     "123 Main St", "Cityville", "12345"));
 
                 return Results.Ok("Employee created successfully");
             });
 
 
-
-
-            endpoints.MapPost("/testFlutter{number}", async (string number) =>
+            endpoints.MapPost("/testFlutter", async (string number) =>
             {
                 Console.WriteLine(number);
 
@@ -99,10 +83,10 @@ namespace CarPartsAPI.Server.Endpoints
             }).DisableAntiforgery();
 
 
-            endpoints.MapPost("/testAvalonia", async (LoginPayload payload) =>
+            endpoints.MapPost("/testAvalonia", async (EmployeeCredentials credentials) =>
             {
-                Console.WriteLine(payload.Username);
-                Console.WriteLine(payload.Password);
+                Console.WriteLine(credentials._Username);
+                Console.WriteLine(credentials._Password);
 
                 return Results.Ok("Post created successfully");
             }).DisableAntiforgery();
@@ -151,6 +135,4 @@ namespace CarPartsAPI.Server.Endpoints
 
 
     }
-    public record LoginPayload(string Username, string Password);
-
 }

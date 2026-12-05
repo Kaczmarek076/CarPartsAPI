@@ -4,9 +4,9 @@ using System.Text;
 
 namespace CarPartsAPI.Domain.Enums
 {
-    enum EmployeeRoles
+    public enum EmployeeRoles
     {
-        Admin,
-        Standard
+        admin,
+        standard
     }
 }

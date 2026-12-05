@@ -1,9 +1,9 @@
-﻿using CarPartsAPI.Server.Model.User;
-using CarPartsAPI.Server.Model.Users;
+﻿using CarPartsAPI.Domain.Entities;
+using CarPartsAPI.Domain.Enums;
 
-namespace CarPartsAPI.Server.Service.Factory.UserFactory
+namespace CarPartsAPI.Domain.Factories
 {
-    internal interface IEmployeeFactory
+    public interface IEmployeeFactory
     {
         public Employee CreateEmployee(string name, EmployeeRoles role, string username, string password, string street, string city, string postalCode);
     }

@@ -1,18 +1,15 @@
-﻿using MongoDB.Bson.Serialization.Attributes;
+﻿
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace CarPartsAPI.Domain.ValueObjects
 {
-    internal class Address
+    public class Address
     {
-        [BsonElement("Street")]
-        string _Street { get; set; }
-        [BsonElement("City")]
-        string _City { get; set; }
-        [BsonElement("PostalCode")]
-        string _PostalCode { get; set; }
+        public string _Street { get; set; }
+        public string _City { get; set; }
+        public string _PostalCode { get; set; }
 
         public Address(string street, string city, string postalCode)
         {

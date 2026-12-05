@@ -1,42 +1,15 @@
-using CarPartsAPI.Domain.Factories;
+using CarPartsAPI.Application;
+using CarPartsAPI.Infrastructure;
 using CarPartsAPI.Server.Endpoints;
-using CarPartsAPI.Server.Repository;
-using Microsoft.Extensions.Options;
-using MongoDB.Driver;
 
 var builder = WebApplication.CreateBuilder(args);
-
 
 // Add services to the container.   
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-//Builds a service that gives a reference to MovieRepository instance when IMovieRepository is asked for
-builder.Services.AddSingleton<IPostRepository, PostRepository>();
-builder.Services.AddSingleton<IPostFactory, PostFactory>();
-
-builder.Services.AddSingleton<IUserRepository, UserRepository>();
-builder.Services.AddSingleton<IEmployeeFactory, EmployeeFactory>();
-
-// Registrerer vores LoginRepository.
-builder.Services.AddSingleton<ILoginRepository, LoginRepository>();
-
-builder.Services.Configure<MongoOptions>(
-    builder.Configuration.GetSection(MongoOptions.SectionName));
-
-builder.Services.AddSingleton<IMongoClient>(sp =>
-{
-    var options = sp.GetRequiredService<IOptions<MongoOptions>>().Value;
-    return new MongoClient(options.ConnectionString);
-});
-
-builder.Services.AddSingleton<IMongoDatabase>(sp =>
-{
-    var options = sp.GetRequiredService<IOptions<MongoOptions>>().Value;
-    return sp.GetRequiredService<IMongoClient>().GetDatabase(options.DatabaseName);
-});
-
-
+builder.Services.AddApplication();
+builder.Services.AddInfrastructure(builder.Configuration);
 
 //---------------------------------------------
 // Registrerer CORS, så vores Flutter-klient

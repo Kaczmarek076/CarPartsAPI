@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace CarPartsAPI.Server.Endpoints.DTO
+namespace CarPartsAPI.Application.DTOs
 {
     internal class ProductDTO
     {

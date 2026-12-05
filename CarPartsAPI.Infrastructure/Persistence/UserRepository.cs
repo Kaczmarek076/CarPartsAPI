@@ -1,11 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using CarPartsAPI.Server.Model;
-using CarPartsAPI.Server.Model.User;
+﻿
 using MongoDB.Driver;
 
-namespace CarPartsAPI.Server.Repository.UserRepository
+namespace CarPartsAPI.Infrastructure.Persistence
 {
     internal class UserRepository : IUserRepository
     {

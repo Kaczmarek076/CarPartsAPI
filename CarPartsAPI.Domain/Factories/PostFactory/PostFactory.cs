@@ -1,9 +1,11 @@
-﻿using CarPartsAPI.Server.Model;
-using CarPartsAPI.Server.Service.Builder;
+﻿using CarPartsAPI.Domain.Builder;
+using CarPartsAPI.Domain.Entities;
+using CarPartsAPI.Domain.Enums;
 
-namespace CarPartsAPI.Server.Service.Factory.PostFactory
+
+namespace CarPartsAPI.Domain.Factories
 {
-    internal class PostFactory : IPostFactory
+    public class PostFactory : IPostFactory
     {
         public Post CreatePost(string title, string productName, 
             decimal price, ProductState state, string vin, string brand, string model, int year)
@@ -12,7 +14,6 @@ namespace CarPartsAPI.Server.Service.Factory.PostFactory
             return PostBuilder.Create()
                 .WithId()
                 .WithTitle(title)
-                //.WithContent(content)
                 .WithDateTime()
                 .withProduct(ProductBuilder.Create()
                     .WithName(productName)

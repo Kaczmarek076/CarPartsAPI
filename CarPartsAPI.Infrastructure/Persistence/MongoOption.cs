@@ -1,4 +1,4 @@
-﻿namespace CarPartsAPI.Server.Repository
+﻿namespace CarPartsAPI.Infrastructure.Persistence
 {
     public class MongoOptions
     {

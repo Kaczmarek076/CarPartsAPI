@@ -1,11 +1,12 @@
-﻿using CarPartsAPI.Server.Model.User;
-using CarPartsAPI.Server.Model.Users;
+﻿
 
-namespace CarPartsAPI.Server.Repository.LoginRepository
+using CarPartsAPI.Domain.Entities;
+using CarPartsAPI.Domain.ValueObjects;
+
+namespace CarPartsAPI.Application.Interfaces
 {
-    internal interface ILoginRepository
+    public interface ILoginRepository
     {
-       
         public Task<Employee?> LoginSuccesfull(EmployeeCredentials credentials);
     }
 }

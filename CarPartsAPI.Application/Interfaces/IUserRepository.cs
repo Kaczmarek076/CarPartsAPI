@@ -1,8 +1,9 @@
-﻿using CarPartsAPI.Server.Model.User;
+﻿using CarPartsAPI.Domain.Entities;
 
-namespace CarPartsAPI.Server.Repository.UserRepository
+namespace CarPartsAPI.Application.Interfaces
 {
-    internal interface IUserRepository
+
+    public interface IUserRepository
     {
         Task<List<Employee>> GetEmployees();
         public Task AddEmployee(Employee employee);

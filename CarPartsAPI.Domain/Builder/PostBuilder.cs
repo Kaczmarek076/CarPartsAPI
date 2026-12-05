@@ -1,9 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using CarPartsAPI.Server.Model;
+﻿using CarPartsAPI.Domain.Entities;
 
-namespace CarPartsAPI.Server.Service.Builder
+
+namespace CarPartsAPI.Domain.Builder
 {
     /// <summary>
     /// Fluent builder pattern to create the post, using _title, _content and _dateTime 
@@ -12,7 +10,6 @@ namespace CarPartsAPI.Server.Service.Builder
     {
         private string _Id;
         private string _title;
-        //private string _content;
         private DateTime _dateTime;
         private Product _Product;
 
@@ -49,7 +46,7 @@ namespace CarPartsAPI.Server.Service.Builder
         }
         public Post Build()
         {
-            return new Post(_title,_Product);
+            return new Post(_Id, _title, _dateTime, _Product);
         }
     }
 }

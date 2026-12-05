@@ -1,14 +1,11 @@
-﻿    using CarPartsAPI.Server.Model;
-    using System;
-    using System.Collections.Generic;
-    using System.Text;
+﻿using CarPartsAPI.Domain.Entities;
 
-    namespace CarPartsAPI.Server.Repository.PostRepository
+namespace CarPartsAPI.Application.Interfaces
+{
+    public interface IPostRepository
     {
-        internal interface IPostRepository
-        {
-            public Task AddPost(Post post);
+        public Task AddPost(Post post);
 
-            Task<List<Post>> GetPosts();
-        }
+        Task<List<Post>> GetPosts();
     }
+}

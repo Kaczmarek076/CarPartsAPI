@@ -1,9 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using CarPartsAPI.Server.Model;
+using CarPartsAPI.Domain.Entities;
+using CarPartsAPI.Domain.Enums;
 
-namespace CarPartsAPI.Server.Service.Builder
+namespace CarPartsAPI.Domain.Builder
 {
     internal class ProductBuilder
     {

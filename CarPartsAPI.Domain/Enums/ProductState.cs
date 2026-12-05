@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace CarPartsAPI.Server.Model
+namespace CarPartsAPI.Domain.Enums
 {
-    internal enum ProductState
+    public enum ProductState
     {
         asNew,
         asUsed,

@@ -1,9 +1,10 @@
-﻿using CarPartsAPI.Server.Model;
+﻿using CarPartsAPI.Application.Interfaces;
+using CarPartsAPI.Domain.Entities;
 using MongoDB.Driver;
 
-namespace CarPartsAPI.Server.Repository.PostRepository
+namespace CarPartsAPI.Infrastructure.Persistence
 {
-    internal class PostRepository : IPostRepository
+    public class PostRepository : IPostRepository
     {
         private readonly IMongoCollection<Post> _posts;
 
@@ -11,10 +12,9 @@ namespace CarPartsAPI.Server.Repository.PostRepository
         {
             _posts = database.GetCollection<Post>("Posts");
         }
-        
+
         public async Task AddPost(Post post)
         {
-            Console.WriteLine(post.ToString());
             await _posts.InsertOneAsync(post);
         }
 

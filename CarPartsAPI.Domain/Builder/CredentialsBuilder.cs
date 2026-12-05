@@ -1,6 +1,7 @@
-﻿using CarPartsAPI.Server.Model.Users;
+﻿using CarPartsAPI.Domain.ValueObjects;
 
-namespace CarPartsAPI.Server.Service.Builder
+
+namespace CarPartsAPI.Domain.Builder
 {
     internal class CredentialsBuilder
     {

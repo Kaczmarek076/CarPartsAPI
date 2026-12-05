@@ -1,14 +1,17 @@
-﻿using CarPartsAPI.Server.Model.Users;
+﻿
 
-namespace CarPartsAPI.Server.Service.Builder
+using CarPartsAPI.Domain.ValueObjects;
+
+namespace CarPartsAPI.Domain.Builder
 {
+
     internal class AddressBuilder
     {
 
         private string _Street;
         private string _City;
         private string _PostalCode;
-   
+
         private AddressBuilder() { }
         public static AddressBuilder Create()
         {
@@ -29,7 +32,7 @@ namespace CarPartsAPI.Server.Service.Builder
             _PostalCode = postalCode;
             return this;
         }
-      
+
         public Address Build()
         {
             return new Address(_Street, _City, _PostalCode);
