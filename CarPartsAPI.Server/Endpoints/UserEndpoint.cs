@@ -18,19 +18,10 @@ namespace CarPartsAPI.Server.Endpoints
             });
 
 
-            endpoints.MapGet("/testGet", async (IPostRepository repository, ClaimsPrincipal user) =>
+            endpoints.MapGet("/testGet", async (GetPost getPost) =>
             {
-                if (!user.Identity.IsAuthenticated)
-                {
-                    return Results.Unauthorized();
-                }
-
-                List<Post> posts = await repository.GetPosts();
-                foreach (var post in posts)
-                {
-                    Console.WriteLine(post.ToString());
-                }
-                return Results.Ok("Post retrieved successfully");
+                var posts = await getPost.Execute();
+                return Results.Ok(posts);
             }).RequireAuthorization("standard");
 
 

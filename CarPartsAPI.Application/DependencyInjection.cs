@@ -15,6 +15,7 @@ namespace CarPartsAPI.Application
             services.AddSingleton<IEmployeeFactory, EmployeeFactory>();
 
             services.AddScoped<CreatePost>();
+            services.AddScoped<GetPost>();
 
             return services;
         }
