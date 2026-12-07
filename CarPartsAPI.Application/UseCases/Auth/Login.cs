@@ -12,9 +12,9 @@ namespace CarPartsAPI.Application.UseCases.Auth
         {
             _loginRepository = loginRepository;
         }
-        public async Task<Employee?> FindEmployee(String username, String password)
+        public async Task<Employee?> FindEmployee(EmployeeCredentials credentials)
         {
-            var employee = await _loginRepository.LoginSuccesfull(new EmployeeCredentials(username, password));
+            var employee = await _loginRepository.LoginSuccesfull(credentials);
             return employee;
         }
 

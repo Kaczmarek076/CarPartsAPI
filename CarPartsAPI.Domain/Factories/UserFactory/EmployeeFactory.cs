@@ -9,7 +9,7 @@ namespace CarPartsAPI.Domain.Factories
         public Employee CreateEmployee(string name, EmployeeRoles role, string username, string password, string street, string city, string postalCode)
         {
             return EmployeeBuilder.Create()
-                .WithId()
+                .WithId(Guid.NewGuid().ToString())
                 .WithName(name)
                 .WithRole(role)
                 .WithCredentials(CredentialsBuilder.Create()

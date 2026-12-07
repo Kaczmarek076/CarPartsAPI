@@ -19,7 +19,7 @@ namespace CarPartsAPI.Infrastructure.Persistence
 
         public async Task<Employee?> LoginSuccesfull(EmployeeCredentials credentials)
         {
-            var filter = Builders<Employee>.Filter.Eq("Credentials.Username", credentials._Username) & Builders<Employee>.Filter.Eq("Credentials.Password", credentials._Password);
+            var filter = Builders<Employee>.Filter.Eq("Username", credentials._Username) & Builders<Employee>.Filter.Eq("Password", credentials._Password);
             var result = await employees.Find(filter).FirstOrDefaultAsync();
             return result;
         }

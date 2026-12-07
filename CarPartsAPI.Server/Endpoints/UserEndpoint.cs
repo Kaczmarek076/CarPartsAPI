@@ -3,6 +3,7 @@ using CarPartsAPI.Application.UseCases;
 using CarPartsAPI.Application.UseCases.Auth;
 using CarPartsAPI.Domain.Entities;
 using CarPartsAPI.Domain.Enums;
+using CarPartsAPI.Domain.ValueObjects;
 using Microsoft.AspNetCore.Authentication;
 using System.Security.Claims;
 
@@ -25,20 +26,17 @@ namespace CarPartsAPI.Server.Endpoints
             {
                 var posts = await getPost.Execute();
                 return Results.Ok(posts);
-            });
+            }).RequireAuthorization("admin_or_standard");
 
-            
-            endpoints.MapGet("/Login", async (string username, string password, Login login, HttpContext context) =>
+
+            endpoints.MapPost("/Login", async (LoginRequest request, Login login, HttpContext context) =>
             {
-                Employee? employee = await login.FindEmployee(username, password);
+                var employee = await login.FindEmployee(new EmployeeCredentials(request.Username, request.Password));
 
                 if (employee == null)
-                {
                     return Results.Unauthorized();
-                }
-
+             
                 string userType = employee._Role == EmployeeRoles.admin? "admin" : "standard";
-
                 var claims = new List<Claim>
                 {
                     new Claim(ClaimTypes.Name, employee._Credentials._Username),
@@ -52,19 +50,24 @@ namespace CarPartsAPI.Server.Endpoints
                 
                 return Results.Ok("Login successful");
             });
-            /*
 
-            endpoints.MapPost("/TestEmployee", async () =>
+            endpoints.MapGet("/logout", async (HttpContext ctx) =>
             {
-                
-                await repository.AddEmployee(employeeFactory.CreateEmployee(
-                    "admin Employee", EmployeeRoles.admin,
-                    "john Doe", "password123",
-                    "123 Main St", "Cityville", "12345"));
-                
+                await ctx.SignOutAsync("token");
+                return Results.Ok("Logout success");
+
+            }).RequireAuthorization("standard");
+            
+
+            endpoints.MapPost("/TestEmployee", async (CreateEmployee createEmployee, EmployeeDTO employeeDto) =>
+            {
+               
+                await createEmployee.Execute(employeeDto);
+
+                Console.WriteLine(employeeDto.ToString());
                 return Results.Ok("Employee created successfully");
             });
-
+            /*
 
             endpoints.MapPost("/testFlutter", async (string number) =>
             {
@@ -114,12 +117,7 @@ namespace CarPartsAPI.Server.Endpoints
 
 
 
-            endpoints.MapGet("/logout", async (HttpContext ctx) =>
-            {
-                await ctx.SignOutAsync("token");
-                return Results.Ok("Logout success");
-                
-            }).RequireAuthorization("standard");
+        
 
 */
 

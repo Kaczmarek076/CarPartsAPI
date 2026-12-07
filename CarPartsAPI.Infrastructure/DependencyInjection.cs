@@ -37,6 +37,7 @@ namespace CarPartsAPI.Infrastructure
             services.AddSingleton<IPostRepository, PostRepository>();
             services.AddSingleton<IUserRepository, UserRepository>();
             services.AddSingleton<ILoginRepository, LoginRepository>();
+            services.AddSingleton<IEmployeeRepository, EmployeeRepository>();
 
             return services;
         }

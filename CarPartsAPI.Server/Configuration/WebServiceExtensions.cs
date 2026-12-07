@@ -1,4 +1,6 @@
-﻿namespace CarPartsAPI.Server.Configuration
+﻿using Microsoft.Extensions.Options;
+
+namespace CarPartsAPI.Server.Configuration
 {
     internal static class WebServiceExtensions
     {
@@ -33,6 +35,9 @@
             {
                 Options.ExpireTimeSpan = TimeSpan.FromMinutes(20);
                 Options.SlidingExpiration = true;
+                Options.Cookie.HttpOnly = true;
+                Options.Cookie.SameSite = SameSiteMode.Lax;
+                Options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
             });
 
             services.AddAuthorization(options =>
@@ -44,19 +49,14 @@
                        .RequireClaim("user_type", "standard");
                  });
 
-                 options.AddPolicy("admin", pb =>
+                 options.AddPolicy("admin_or_standard", pb =>
                  {
                      pb.RequireAuthenticatedUser()
                        .AddAuthenticationSchemes(AuthScheme)
-                       .RequireClaim("user_type", "admin");
+                       .RequireClaim("user_type", "admin", "standard");
                  });
 
-                 options.AddPolicy("standard", pb =>
-                 {
-                     pb.RequireAuthenticatedUser()
-                       .AddAuthenticationSchemes(AuthScheme)
-                       .RequireClaim("user_type", "standard", "admin");
-                 });
+             
              });
 
             return services;

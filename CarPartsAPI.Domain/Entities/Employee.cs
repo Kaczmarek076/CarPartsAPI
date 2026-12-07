@@ -20,5 +20,9 @@ namespace CarPartsAPI.Domain.Entities
             _Address = address;
         }
 
+        public string ToString()
+        {
+            return $"Id: {_Id}, Name: {_Name}, Role: {_Role}, Username: {_Credentials._Username}, Address: {_Address._Street} {_Address._City} {_Address._PostalCode}";
+        }
     }
 }

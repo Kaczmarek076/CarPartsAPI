@@ -21,9 +21,9 @@ namespace CarPartsAPI.Domain.Builder
             return new EmployeeBuilder();
         }
 
-        public EmployeeBuilder WithId()
+        public EmployeeBuilder WithId(string id)
         {
-            _Id = new Guid().ToString();
+            _Id = id;
             return this;
         }
 
