@@ -1,5 +1,5 @@
-﻿
-using CarPartsAPI.Domain.Enums;
+﻿using CarPartsAPI.Domain.Enums;
+
 
 namespace CarPartsAPI.Domain.Entities
 {

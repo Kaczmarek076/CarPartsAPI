@@ -18,7 +18,8 @@
                           .AllowAnyMethod()
 
                           // Tillader de nødvendige HTTP-headers.
-                          .AllowAnyHeader();
+                          .AllowAnyHeader()
+                          .AllowCredentials();
                   });
               });
             return services;

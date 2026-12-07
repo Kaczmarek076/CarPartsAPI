@@ -1,21 +1,19 @@
 ﻿
+using CarPartsAPI.Application.Interfaces;
+using CarPartsAPI.Domain.Entities;
+using CarPartsAPI.Domain.ValueObjects;
 using MongoDB.Driver;
 
 namespace CarPartsAPI.Infrastructure.Persistence
 {
     internal class LoginRepository : ILoginRepository
     {
-        private readonly MongoClient _mongoClient;
-        private readonly IMongoDatabase _database;
         private readonly IMongoCollection<Employee> employees;
 
 
-        public LoginRepository()
+        public LoginRepository(IMongoDatabase database)
         {
-            string _connectionString = "mongodb://localhost:27017";
-            _mongoClient = new MongoClient(_connectionString);
-            _database = _mongoClient.GetDatabase("dbCarParts");
-            employees = _database.GetCollection<Employee>("Employees");
+            employees = database.GetCollection<Employee>("Employees");
         }
 
 

@@ -8,21 +8,12 @@
 # database or a cache. For examples, see the Awesome Compose repository:
 # https://github.com/docker/awesome-compose
 services:
-  mongodb:
-    image: mongo:latest
-    container_name: mongodb
-    ports:
-      - "27017:27017"
-
-  carPartsAPI:
+  server:
     build:
       context: .
-      dockerfile: Dockerfile
-    container_name: serverapi
+      target: final
     ports:
-      - "8080:8080"
-    depends_on:
-      - mongodb
+      - 8080:8080
 
 # The commented out section below is an example of how to define a PostgreSQL
 # database that your application can use. `depends_on` tells Docker Compose to

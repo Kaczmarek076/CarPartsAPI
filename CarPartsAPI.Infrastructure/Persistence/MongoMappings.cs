@@ -19,13 +19,13 @@ namespace CarPartsAPI.Infrastructure.Persistence
             BsonClassMap.RegisterClassMap<Post>(cm =>
             {
                 cm.AutoMap();
-                cm.SetIdMember(cm.GetMemberMap(p => p.Id));
+                cm.SetIdMember(cm.GetMemberMap(p => p._Id));
             });
 
             BsonClassMap.RegisterClassMap<Employee>(cm =>
             {
                 cm.AutoMap();
-                cm.SetIdMember(cm.GetMemberMap(e => e.Id));
+                cm.SetIdMember(cm.GetMemberMap(e => e._Id));
             });
 
 

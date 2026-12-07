@@ -1,9 +1,7 @@
 ﻿using CarPartsAPI.Application.UseCases;
+using CarPartsAPI.Application.UseCases.Auth;
 using CarPartsAPI.Domain.Factories;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace CarPartsAPI.Application
 {
@@ -16,6 +14,7 @@ namespace CarPartsAPI.Application
 
             services.AddScoped<CreatePost>();
             services.AddScoped<GetPost>();
+            services.AddScoped<Login>();
 
             return services;
         }

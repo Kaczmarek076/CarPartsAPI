@@ -27,15 +27,15 @@ namespace CarPartsAPI.Domain.Builder
             return this;
         }
         
-        public PostBuilder WithDateTime()
+        public PostBuilder WithDateTime(DateTime date)
         {
-            _dateTime = DateTime.Now;
+            _dateTime = date;
             return this;
         }
 
-        public PostBuilder WithId()
+        public PostBuilder WithId(string id)
         {
-            _Id = new Guid().ToString();        
+            _Id = id;
             return this;
         }
 

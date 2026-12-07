@@ -1,4 +1,6 @@
 ﻿
+using CarPartsAPI.Application.Interfaces;
+using CarPartsAPI.Domain.Entities;
 using MongoDB.Driver;
 
 namespace CarPartsAPI.Infrastructure.Persistence
@@ -6,17 +8,13 @@ namespace CarPartsAPI.Infrastructure.Persistence
     internal class UserRepository : IUserRepository
     {
         
-        private readonly MongoClient _mongoClient;
-        private readonly IMongoDatabase _database;
+   
         private readonly IMongoCollection<Employee> employees;
 
 
-        public UserRepository()
+        public UserRepository(IMongoDatabase database)
         {
-            string _connectionString = "mongodb://localhost:27017";
-            _mongoClient = new MongoClient(_connectionString);
-            _database = _mongoClient.GetDatabase("dbCarParts");
-            employees = _database.GetCollection<Employee>("Employees");
+            employees = database.GetCollection<Employee>("Employees");
         }
 
         public async Task AddEmployee(Employee employee)
