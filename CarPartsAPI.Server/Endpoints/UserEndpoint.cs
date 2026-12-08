@@ -18,7 +18,7 @@ namespace CarPartsAPI.Server.Endpoints
                 await createPost.Execute(productDto);
               
                 return Results.Ok("Post created successfully");
-            });
+            }).RequireAuthorization("standard");
 
 
             endpoints.MapGet("/testGet", async (GetPost getPost) =>
@@ -61,11 +61,10 @@ namespace CarPartsAPI.Server.Endpoints
                 await ctx.SignOutAsync("token");
                 return Results.Ok("Logout success");
 
-            }).RequireAuthorization("standard");
+            });
             
             endpoints.MapPost("/TestEmployee", async (CreateEmployee createEmployee, EmployeeDTO employeeDto) =>
             {
-               
                 await createEmployee.Execute(employeeDto);
 
                 Console.WriteLine(employeeDto.ToString());
