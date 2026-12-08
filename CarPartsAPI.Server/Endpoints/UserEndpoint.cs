@@ -1,7 +1,6 @@
 ﻿using CarPartsAPI.Application.DTOs;
 using CarPartsAPI.Application.UseCases;
 using CarPartsAPI.Application.UseCases.Auth;
-using CarPartsAPI.Domain.Entities;
 using CarPartsAPI.Domain.Enums;
 using CarPartsAPI.Domain.ValueObjects;
 using Microsoft.AspNetCore.Authentication;
@@ -17,7 +16,7 @@ namespace CarPartsAPI.Server.Endpoints
             endpoints.MapPost("/testPost", async (CreatePost createPost, ProductDTO productDto) =>
             {
                 await createPost.Execute(productDto);
-
+              
                 return Results.Ok("Post created successfully");
             });
 
@@ -26,20 +25,26 @@ namespace CarPartsAPI.Server.Endpoints
             {
                 var posts = await getPost.Execute();
                 return Results.Ok(posts);
-            }).RequireAuthorization("admin_or_standard");
+            }).RequireAuthorization("admin");
 
 
-            endpoints.MapPost("/Login", async (LoginRequest request, Login login, HttpContext context) =>
+            endpoints.MapPost("/Login", async (EmployeeCredentialsDTO request, Login login, HttpContext context) =>
             {
-                var employee = await login.FindEmployee(new EmployeeCredentials(request.Username, request.Password));
+                var employee = await login.FindEmployee(new EmployeeCredentials(request._Username, request._Password));
 
+                Console.WriteLine(request._Username);
+                Console.WriteLine(request._Password);
+               
                 if (employee == null)
                     return Results.Unauthorized();
-             
+
+                Console.WriteLine("Employee logged in successfully.");
+
                 string userType = employee._Role == EmployeeRoles.admin? "admin" : "standard";
                 var claims = new List<Claim>
                 {
-                    new Claim(ClaimTypes.Name, employee._Credentials._Username),
+                    new Claim(ClaimTypes.Name, employee._Name),
+                    new Claim(ClaimTypes.Sid, employee._Id.ToString()),
                     new Claim("user_type", userType)
                 };
 
@@ -58,7 +63,6 @@ namespace CarPartsAPI.Server.Endpoints
 
             }).RequireAuthorization("standard");
             
-
             endpoints.MapPost("/TestEmployee", async (CreateEmployee createEmployee, EmployeeDTO employeeDto) =>
             {
                
@@ -67,8 +71,8 @@ namespace CarPartsAPI.Server.Endpoints
                 Console.WriteLine(employeeDto.ToString());
                 return Results.Ok("Employee created successfully");
             });
+            
             /*
-
             endpoints.MapPost("/testFlutter", async (string number) =>
             {
                 Console.WriteLine(number);
@@ -88,38 +92,7 @@ namespace CarPartsAPI.Server.Endpoints
             }).DisableAntiforgery();
 
 
-            endpoints.MapPost("/createPost", async () =>
-            {
-                
-                // Kontrollerer, om varens stand findes i vores enum.
-                if (!Enum.IsDefined(typeof(ProductState), dto.State))
-                {
-                    return Results.BadRequest("Invalid product state");
-                }
-
-                // Kontrollerer, at prisen ikke er negativ.
-                if (dto.Price < 0)
-                {
-                    return Results.BadRequest("Invalid product price");
-                }
-
-                // Opretter et nyt opslag ved hjælp af vores PostFactory.
-                var post = postFactory.CreatePost(dto.Title, dto.Title, dto.Price,
-                    (ProductState)dto.State, dto.Vin, dto.Brand, dto.Model, dto.Year);
-
-                // Gemmer opslaget i MongoDB.
-                await repository.AddPost(post);
-
-                // Sender en besked tilbage til klienten.
-                return Results.Ok("Post created successfully");
-
-            }).DisableAntiforgery();
-
-
-
-        
-
-*/
+          */
 
             return endpoints;
 

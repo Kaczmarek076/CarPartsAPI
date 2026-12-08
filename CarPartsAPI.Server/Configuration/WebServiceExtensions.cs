@@ -49,11 +49,11 @@ namespace CarPartsAPI.Server.Configuration
                        .RequireClaim("user_type", "standard");
                  });
 
-                 options.AddPolicy("admin_or_standard", pb =>
+                 options.AddPolicy("admin", pb =>
                  {
                      pb.RequireAuthenticatedUser()
                        .AddAuthenticationSchemes(AuthScheme)
-                       .RequireClaim("user_type", "admin", "standard");
+                       .RequireClaim("user_type", "admin");
                  });
 
              
