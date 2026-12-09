@@ -68,6 +68,18 @@ namespace CarPartsAPI.Server.Endpoints
                 return Results.Ok("Employee created successfully");
             });
 
+            endpoints.MapGet("/testGetStats", async (GetStatistics getStats) =>
+            {
+                var stats = await getStats.Execute();
+                return Results.Ok(stats);
+            }); 
+            
+            endpoints.MapPost("/testPostStats", async (UpdateStatistics upadteStats, PostDTO post) =>
+            {
+                upadteStats.AddPost(post, post._DateTime);
+                return Results.Ok("Post added to stats");
+            });
+
             /*
             endpoints.MapPost("/testFlutter", async (string number) =>
             {

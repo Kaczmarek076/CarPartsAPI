@@ -20,20 +20,6 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-var flutterWebPath = Path.GetFullPath(
-    Path.Combine(builder.Environment.ContentRootPath, "..", "your_flutter_app", "build", "web")
-);
-
-app.UseDefaultFiles(new DefaultFilesOptions
-{
-    FileProvider = new PhysicalFileProvider(flutterWebPath)
-});
-
-app.UseStaticFiles(new StaticFileOptions
-{
-    FileProvider = new PhysicalFileProvider(flutterWebPath)
-});
-
 app.UseCors("FlutterPolicy");
 app.UseAuthentication();
 app.UseAuthorization();
