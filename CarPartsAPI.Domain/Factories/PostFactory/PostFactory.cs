@@ -11,7 +11,7 @@ namespace CarPartsAPI.Domain.Factories
             return PostBuilder.Create()
                 .WithId(Guid.NewGuid().ToString())
                 .WithTitle(product._Name)
-                .WithDateTime(DateTime.Now)
+                .WithDateTime(DateTime.Now.AddHours(1)) // skal manuelt skiftes ved sommer/vinter tid
                 .withProduct(ProductBuilder.Create()
                     .WithName(product._Name)
                     .WithPrice(product._Price)

@@ -20,8 +20,10 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
-var flutterWebPath = Path.GetFullPath(
-    Path.Combine(builder.Environment.ContentRootPath, "..", "your_flutter_app", "build", "web")
+//var flutterWebPath = Path.GetFullPath(
+  //  Path.Combine(builder.Environment.ContentRootPath, "..", "your_flutter_app", "build", "web")
+  var flutterWebPath = Path.GetFullPath(
+      @"C:\Users\micha\RiderProjects\carparts2\build\web"
 );
 
 app.UseDefaultFiles(new DefaultFilesOptions
