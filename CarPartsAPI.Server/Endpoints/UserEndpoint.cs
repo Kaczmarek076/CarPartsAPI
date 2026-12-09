@@ -48,6 +48,8 @@ namespace CarPartsAPI.Server.Endpoints
                 var principal = new ClaimsPrincipal(identity);
 
                 await context.SignInAsync("token", principal);
+                Console.WriteLine(
+                    $"Auth cookie emitted: {context.Response.Headers.ContainsKey("Set-Cookie")}");
 
                 return Results.Ok("Login successful");
             });
