@@ -14,7 +14,11 @@ namespace CarPartsAPI.Server.Configuration
                   {
                       policy
                           // Tillader requests fra vores Flutter-applikation.
-                          .WithOrigins("http://localhost:52563")
+                          .WithOrigins(
+                                "http://localhost:52563",
+                                "http://localhost:5000",
+                                "http://localhost:3000"
+                          )
 
                           // Tillader forskellige HTTP-metoder, såsom GET og POST.
                           .AllowAnyMethod()
@@ -35,9 +39,8 @@ namespace CarPartsAPI.Server.Configuration
             {
                 Options.ExpireTimeSpan = TimeSpan.FromMinutes(20);
                 Options.SlidingExpiration = true;
-                Options.Cookie.HttpOnly = true;
-                Options.Cookie.SameSite = SameSiteMode.Lax;
-                Options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+                Options.Cookie.SameSite = SameSiteMode.None;
+                Options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
             });
 
             services.AddAuthorization(options =>

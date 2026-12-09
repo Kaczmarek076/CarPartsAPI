@@ -16,7 +16,7 @@ namespace CarPartsAPI.Server.Endpoints
             endpoints.MapPost("/testPost", async (CreatePost createPost, ProductDTO productDto) =>
             {
                 await createPost.Execute(productDto);
-              
+
                 return Results.Ok("Post created successfully");
             }).RequireAuthorization("standard");
 
@@ -32,37 +32,34 @@ namespace CarPartsAPI.Server.Endpoints
             {
                 var employee = await login.FindEmployee(new EmployeeCredentials(request._Username, request._Password));
 
-                Console.WriteLine(request._Username);
-                Console.WriteLine(request._Password);
-               
                 if (employee == null)
                     return Results.Unauthorized();
 
                 Console.WriteLine("Employee logged in successfully.");
 
-                string userType = employee._Role == EmployeeRoles.admin? "admin" : "standard";
+                string userType = employee._Role == EmployeeRoles.admin ? "admin" : "standard";
                 var claims = new List<Claim>
                 {
                     new Claim(ClaimTypes.Name, employee._Name),
                     new Claim(ClaimTypes.Sid, employee._Id.ToString()),
                     new Claim("user_type", userType)
                 };
-
                 var identity = new ClaimsIdentity(claims, "token");
                 var principal = new ClaimsPrincipal(identity);
 
                 await context.SignInAsync("token", principal);
-                
+
                 return Results.Ok("Login successful");
             });
 
             endpoints.MapGet("/logout", async (HttpContext ctx) =>
             {
                 await ctx.SignOutAsync("token");
+                Console.WriteLine("User logged out.");
                 return Results.Ok("Logout success");
 
             });
-            
+
             endpoints.MapPost("/TestEmployee", async (CreateEmployee createEmployee, EmployeeDTO employeeDto) =>
             {
                 await createEmployee.Execute(employeeDto);
@@ -70,7 +67,7 @@ namespace CarPartsAPI.Server.Endpoints
                 Console.WriteLine(employeeDto.ToString());
                 return Results.Ok("Employee created successfully");
             });
-            
+
             /*
             endpoints.MapPost("/testFlutter", async (string number) =>
             {
