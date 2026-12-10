@@ -32,7 +32,7 @@ namespace CarPartsAPI.Application.UseCases
                 employeeDtos.Add(new EmployeeReadDTO(employee));
             }
 
-            // Returnerer medarbejderne uden adgangskoder.
+            
             return employeeDtos;
         }
     }

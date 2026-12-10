@@ -27,29 +27,7 @@ namespace CarPartsAPI.Server.Endpoints
                 return Results.Ok(posts);
             }).RequireAuthorization("admin");
 
-
-            //--------------------------------------------------------
-            // Midlertidigt endpoint til test af Avalonia-klienten.
-            // Skal fjernes, når login og authorization fungerer.
-            endpoints.MapGet("/testGetAvalonia", async (
-                GetPost getPost,
-                IWebHostEnvironment environment) =>
-            {
-                // Endpointet må kun anvendes under udvikling.
-                if (!environment.IsDevelopment())
-                {
-                    return Results.NotFound();
-                }
-
-                // Henter alle opslag gennem vores use case.
-                var posts = await getPost.Execute();
-
-                // Returnerer opslagene som JSON.
-                return Results.Ok(posts);
-            });
-
-            //--------------------------------------------------------
-            //--------------------------------------------------------
+            
 
 
             endpoints.MapPost("/Login", async (EmployeeCredentialsDTO request, Login login, HttpContext context) =>
@@ -78,6 +56,21 @@ namespace CarPartsAPI.Server.Endpoints
 
                 return Results.Ok("Login successful");
             });
+            //------------------------ ny kode til tjek om admin-------------------------------
+
+            // Kontrollerer, om den bruger, der er logget ind,
+            // har administratorrettigheder.
+            //
+            // Anvendes af vores Avalonia-administrationsklient.
+            endpoints.MapGet("/checkAdmin", () =>
+            {
+                // Denne del bliver kun udført, hvis brugeren
+                // opfylder kravene i vores admin-policy.
+                return Results.Ok("Admin access granted");
+
+            }).RequireAuthorization("admin");
+
+            //------------------------------------------------
 
 
             endpoints.MapGet("/logout", async (HttpContext ctx) =>
@@ -109,28 +102,7 @@ namespace CarPartsAPI.Server.Endpoints
             }).RequireAuthorization("admin");
 
 
-            //--------------------------------------------------------
-            // Midlertidigt endpoint til test af medarbejdere i Avalonia.
-            // Skal fjernes, når login og authorization fungerer.
-            endpoints.MapGet("/testGetEmployeesAvalonia", async (
-                GetEmployees getEmployees,
-                IWebHostEnvironment environment) =>
-            {
-                // Endpointet må kun anvendes under udvikling.
-                if (!environment.IsDevelopment())
-                {
-                    return Results.NotFound();
-                }
-
-                // Henter alle medarbejdere gennem vores UseCase.
-                var employees = await getEmployees.Execute();
-
-                // Returnerer medarbejderne som JSON.
-                return Results.Ok(employees);
-            });
-
-            //--------------------------------------------------------
-
+            
 
             //------------------------NY KODE START------------------------
 
@@ -156,42 +128,97 @@ namespace CarPartsAPI.Server.Endpoints
                     return Results.BadRequest(ex.Message);
                 }
             }).RequireAuthorization("admin");
+            
+            
+            //---------------- Slet medarbejder ----------------
 
-
-            //------------------------MIDLERTIDIG AVALONIA TEST START------------------------
-
-            // Midlertidigt endpoint til oprettelse af medarbejdere i Avalonia.
-            // Skal fjernes, når login og authorization fungerer.
-            endpoints.MapPost("/testCreateEmployeeAvalonia", async (
-                CreateEmployee createEmployee,
-                EmployeeDTO employeeDto,
-                IWebHostEnvironment environment,
+            // Sletter en eksisterende medarbejder ud fra ID.
+            // Kræver, at brugeren er logget ind som administrator.
+            endpoints.MapDelete("/deleteEmployee/{id}", async (
+                string id,
+                DeleteEmployee deleteEmployee,
                 HttpContext context) =>
             {
-                // Endpointet må kun anvendes under lokal udvikling.
-                if (!environment.IsDevelopment() ||
-                    context.Connection.RemoteIpAddress is not { } ip ||
-                    !System.Net.IPAddress.IsLoopback(ip))
-                {
-                    return Results.NotFound();
-                }
-
                 try
                 {
-                    // Sender medarbejderens oplysninger videre
-                    // til vores eksisterende CreateEmployee UseCase.
-                    await createEmployee.Execute(employeeDto);
+                    // Henter ID på den administrator, der er logget ind.
+                    var currentEmployeeId =
+                        context.User.FindFirst(ClaimTypes.Sid)?.Value;
 
-                    // Returnerer HTTP 200, hvis medarbejderen er oprettet.
-                    return Results.Ok("Employee created successfully");
+                    // Forhindrer administratoren i at slette sin egen konto.
+                    if (id == currentEmployeeId)
+                    {
+                        return Results.BadRequest(
+                            "Du kan ikke slette din egen medarbejderkonto.");
+                    }
+
+                    // Kalder vores eksisterende DeleteEmployee UseCase.
+                    var deleted = await deleteEmployee.Execute(id);
+
+                    // Returnerer HTTP 404, hvis medarbejderen ikke findes.
+                    if (!deleted)
+                    {
+                        return Results.NotFound("Employee not found");
+                    }
+
+                    // Returnerer HTTP 200, hvis medarbejderen er slettet.
+                    return Results.Ok("Employee deleted successfully");
+                }
+                catch (ArgumentException ex)
+                {
+                    // Returnerer HTTP 400, hvis ID'et er ugyldigt.
+                    return Results.BadRequest(ex.Message);
+                }
+
+            }).RequireAuthorization("admin");
+            
+            
+            //---------------- Opdater medarbejder ----------------
+
+// Opdaterer en eksisterende medarbejder ud fra ID.
+// Kræver, at brugeren er logget ind som administrator.
+            endpoints.MapPut("/updateEmployee/{id}", async (
+                string id,
+                UpdateEmployeeDTO employeeDto,
+                UpdateEmployee updateEmployee,
+                HttpContext context) =>
+            {
+                try
+                {
+                    // Henter ID på den administrator, der er logget ind.
+                    var currentEmployeeId =
+                        context.User.FindFirst(ClaimTypes.Sid)?.Value;
+
+                    // Forhindrer administratoren i at fjerne
+                    // sine egne administratorrettigheder.
+                    if (id == currentEmployeeId &&
+                        employeeDto._Role != EmployeeRoles.admin)
+                    {
+                        return Results.BadRequest(
+                            "Du kan ikke fjerne dine egne administratorrettigheder.");
+                    }
+
+                    // Sender medarbejderens oplysninger videre
+                    // til vores UpdateEmployee UseCase.
+                    var updated = await updateEmployee.Execute(id, employeeDto);
+
+                    // Returnerer HTTP 404, hvis medarbejderen ikke findes.
+                    if (!updated)
+                    {
+                        return Results.NotFound("Employee not found");
+                    }
+
+                    // Returnerer HTTP 200, hvis medarbejderen er opdateret.
+                    return Results.Ok("Employee updated successfully");
                 }
                 catch (ArgumentException ex)
                 {
                     // Returnerer HTTP 400, hvis oplysningerne er ugyldige.
                     return Results.BadRequest(ex.Message);
                 }
-            });
-//--------------------------------------------------------
+
+            }).RequireAuthorization("admin");
+            
 
 
             /*

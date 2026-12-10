@@ -3,8 +3,6 @@ using CarPartsAPI.Domain.Enums;
 
 namespace CarPartsAPI.Application.DTOs
 {
-    
-    // hele klassen er ny
     public class EmployeeReadDTO
     {
         // Medarbejderens unikke ID.
@@ -19,6 +17,9 @@ namespace CarPartsAPI.Application.DTOs
         // Medarbejderens brugernavn.
         public string _Username { get; set; }
 
+        // Medarbejderens adgangskode.
+        public string _Password { get; set; }
+
         // Medarbejderens adresse.
         public AddressDTO _Address { get; set; }
 
@@ -30,6 +31,9 @@ namespace CarPartsAPI.Application.DTOs
             _Name = employee._Name;
             _Role = employee._Role;
             _Username = employee._Credentials._Username;
+
+            // Henter medarbejderens eksisterende adgangskode.
+            _Password = employee._Credentials._Password;
 
             _Address = new AddressDTO
             {
