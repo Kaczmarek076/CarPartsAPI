@@ -17,7 +17,7 @@ namespace CarPartsAPI.Application.UseCases
 
         public async Task<List<YearlyStatistics>> Execute()
         {
-            return await _repository.GetAllStatisticsAsync();
+            return await _repository.GetAll();
         }
     }
 }

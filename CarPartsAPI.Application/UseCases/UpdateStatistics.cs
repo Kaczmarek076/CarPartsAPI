@@ -1,10 +1,6 @@
 ﻿using CarPartsAPI.Application.DTOs;
 using CarPartsAPI.Application.Interfaces;
 using CarPartsAPI.Domain.Entities;
-using CarPartsAPI.Domain.Enums;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace CarPartsAPI.Application.UseCases
 {
@@ -17,29 +13,15 @@ namespace CarPartsAPI.Application.UseCases
             _repository = repository;
         }
 
-        public async void AddPost(PostDTO post)
+        public async Task Execute(PostDTO postDto)
         {
-            int year = post._DateTime.Year;
-            List<YearlyStatistics> existingStats = await _repository.GetAllStatisticsAsync();
-            YearlyStatistics? statsForYear = existingStats.FirstOrDefault(s => s._Year == year);
+            int year = postDto._DateTime.Year;
 
-            if (statsForYear is null)
-            {
-                await CreateNewStaticsAsync(post._DateTime.Year;);
-                await AddPostAsync(post, postDate);
-                return;
-            }
+            var statistics = await _repository.GetByYearAsync(year) ?? new YearlyStatistics(year);
 
-            Months month = (Months)post._DateTime.Month; 
-            statsForYear.AddPost(post);
-            await _repository.UpdateStatisticsAsync(statsForYear);
+            statistics.AddPost(new Post(postDto._Id, postDto._Title, postDto._DateTime, postDto._Product));
 
-        }
-
-        public async Task CreateNewStaticsAsync(int year)
-        {
-            var newStats = new YearlyStatistics(year);
-            await _repository.CreateNewStatistic(newStats);
+            await _repository.SaveAsync(statistics);
         }
     }
 }

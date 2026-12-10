@@ -2,6 +2,7 @@ using CarPartsAPI.Application;
 using CarPartsAPI.Infrastructure;
 using CarPartsAPI.Server.Configuration;
 using CarPartsAPI.Server.Endpoints;
+using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 

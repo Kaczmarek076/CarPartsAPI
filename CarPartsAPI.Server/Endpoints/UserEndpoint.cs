@@ -78,7 +78,7 @@ namespace CarPartsAPI.Server.Endpoints
             
             endpoints.MapPost("/testPostStats", async (UpdateStatistics upadteStats, PostDTO post) =>
             {
-                upadteStats.AddPost(post, post._DateTime);
+                await upadteStats.Execute(post);
                 return Results.Ok("Post added to stats");
             });
 

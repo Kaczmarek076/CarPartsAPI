@@ -7,12 +7,9 @@ namespace CarPartsAPI.Application.Interfaces
 {
     public interface IStatisticsRepository
     {
-        //update()
-        public Task UpdateStatisticsAsync(YearlyStatistics statistics);
+        Task<YearlyStatistics?> GetByYearAsync(int year);
+        Task SaveAsync(YearlyStatistics statistics);
+        Task<List<YearlyStatistics>> GetAll();
 
-        //getAll()
-        public Task<List<YearlyStatistics>> GetAllStatisticsAsync();
-
-        public Task CreateNewStatistic(YearlyStatistics statistics);
     }
 }
