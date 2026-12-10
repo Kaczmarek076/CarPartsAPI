@@ -47,33 +47,33 @@ namespace CarPartsAPI.Application.UseCases
                 return false;
 
             // Opdaterer medarbejderens navn.
-            employee._Name = employeeDto._Name;
+            employee.Name = employeeDto._Name;
 
             // Opdaterer medarbejderens brugernavn.
-            employee._Credentials._Username = employeeDto._Username;
+            employee.Credentials.Username = employeeDto._Username;
 
             // Opdaterer medarbejderens rolle.
-            employee._Role = employeeDto._Role;
+            employee.Role = employeeDto._Role;
 
             // Opdaterer kun adgangskoden, hvis administratoren
             // har indtastet en adgangskode.
             // Ellers bevares den eksisterende adgangskode.
             if (!string.IsNullOrWhiteSpace(employeeDto._Password))
             {
-                employee._Credentials._Password =
+                employee.Credentials.Password =
                     employeeDto._Password;
             }
 
             // Opdaterer medarbejderens adresse.
-            employee._Address._Street =
+            employee.Address.Street =
                 employeeDto._Address._Street;
 
             // Opdaterer medarbejderens by.
-            employee._Address._City =
+            employee.Address.City =
                 employeeDto._Address._City;
 
             // Opdaterer medarbejderens postnummer.
-            employee._Address._PostalCode =
+            employee.Address.PostalCode =
                 employeeDto._Address._PostalCode;
 
             // Gemmer den opdaterede medarbejder i databasen.

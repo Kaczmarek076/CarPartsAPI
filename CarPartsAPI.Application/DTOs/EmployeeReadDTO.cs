@@ -27,19 +27,19 @@ namespace CarPartsAPI.Application.DTOs
         // til en DTO, der kan sendes til klienten.
         public EmployeeReadDTO(Employee employee)
         {
-            _Id = employee._Id;
-            _Name = employee._Name;
-            _Role = employee._Role;
-            _Username = employee._Credentials._Username;
+            _Id = employee.Id;
+            _Name = employee.Name;
+            _Role = employee.Role;
+            _Username = employee.Credentials.Username;
 
             // Henter medarbejderens eksisterende adgangskode.
-            _Password = employee._Credentials._Password;
+            _Password = employee.Credentials.Password;
 
             _Address = new AddressDTO
             {
-                _Street = employee._Address._Street,
-                _City = employee._Address._City,
-                _PostalCode = employee._Address._PostalCode
+                _Street = employee.Address.Street,
+                _City = employee.Address.City,
+                _PostalCode = employee.Address.PostalCode
             };
         }
     }
