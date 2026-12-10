@@ -18,13 +18,13 @@ namespace CarPartsAPI.Application.DTOs
 
         public ProductDTO(Product product)
         {
-            _VinNumber = product._VinNumber;
-            _Name = product._Name;
-            _Price = product._Price;
-            _ProductState = product._ProductState;
-            _Brand = product._Brand;
-            _Model = product._Model;
-            _Year = product._Year;
+            _VinNumber = product.VinNumber;
+            _Name = product.Name;
+            _Price = product.Price;
+            _ProductState = product.ProductState;
+            _Brand = product.Brand;
+            _Model = product.Model;
+            _Year = product.Year;
         }  
         
 

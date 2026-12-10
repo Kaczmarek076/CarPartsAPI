@@ -16,21 +16,21 @@ namespace CarPartsAPI.Application.DTOs
 
         public EmployeeDTO(Employee employee)
         {
-            _Id = employee._Id;
-            _Name = employee._Name;
-            _Role = employee._Role;
+            _Id = employee.Id;
+            _Name = employee.Name;
+            _Role = employee.Role;
 
             _Credentials = new EmployeeCredentialsDTO
             {
-                _Username = employee._Credentials._Username,
-                _Password = employee._Credentials._Password
+                _Username = employee.Credentials.Username,
+                _Password = employee.Credentials.Password
             };
 
             _Address = new AddressDTO
             {
-                _Street = employee._Address._Street,
-                _City = employee._Address._City,
-                _PostalCode = employee._Address._PostalCode
+                _Street = employee.Address.Street,
+                _City = employee.Address.City,
+                _PostalCode = employee.Address.PostalCode
             };
         }
 

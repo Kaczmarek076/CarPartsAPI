@@ -5,23 +5,23 @@ namespace CarPartsAPI.Domain.Entities
 {
     public class Product
     {
-        public string _VinNumber { get; set; }
-        public string _Name { get; set; }
-        public decimal _Price { get; set; }
-        public ProductState _ProductState { get; set; }
-        public string _Brand { get; set; }
-        public string _Model { get; set; }
-        public int _Year { get; set; }
+        public string VinNumber { get; set; }
+        public string Name { get; set; }
+        public decimal Price { get; set; }
+        public ProductState ProductState { get; set; }
+        public string Brand { get; set; }
+        public string Model { get; set; }
+        public int Year { get; set; }
 
         public Product(string name, decimal price, ProductState productState, string vinNumber, string brand, string model, int year)
         {
-            _Name = name;
-            _Price = price;
-            _ProductState = productState;
-            _VinNumber = vinNumber;
-            _Brand = brand;
-            _Model = model;
-            _Year = year;
+            Name = name;
+            Price = price;
+            ProductState = productState;
+            VinNumber = vinNumber;
+            Brand = brand;
+            Model = model;
+            Year = year;
         }
     }
 }

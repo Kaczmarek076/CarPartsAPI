@@ -1,4 +1,5 @@
-﻿using CarPartsAPI.Application.Interfaces;
+﻿using CarPartsAPI.Application.DTOs;
+using CarPartsAPI.Application.Interfaces;
 using CarPartsAPI.Domain.Entities;
 using CarPartsAPI.Domain.ValueObjects;
 
@@ -12,9 +13,10 @@ namespace CarPartsAPI.Application.UseCases.Auth
         {
             _loginRepository = loginRepository;
         }
-        public async Task<Employee?> FindEmployee(EmployeeCredentials credentials)
+        public async Task<Employee?> FindEmployee(EmployeeCredentialsDTO credentials)
         {
-            var employee = await _loginRepository.LoginSuccesfull(credentials);
+            var employee = await _loginRepository.LoginSuccesfull(
+                new EmployeeCredentials(credentials._Username, credentials._Password));
             return employee;
         }
 

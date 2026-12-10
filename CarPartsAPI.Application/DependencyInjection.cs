@@ -3,7 +3,6 @@ using CarPartsAPI.Application.UseCases.Auth;
 using CarPartsAPI.Domain.Factories;
 using Microsoft.Extensions.DependencyInjection;
 
-
 namespace CarPartsAPI.Application
 {
     public static class DependencyInjection
@@ -23,6 +22,8 @@ namespace CarPartsAPI.Application
             services.AddScoped<GetEmployees>();
             // Registrerer UseCase til opdatering af medarbejdere.
             services.AddScoped<UpdateEmployee>();
+            services.AddScoped<GetStatistics>();
+            services.AddScoped<UpdateStatistics>();
 
             // Registrerer UseCase til sletning af medarbejdere.
             services.AddScoped<DeleteEmployee>();

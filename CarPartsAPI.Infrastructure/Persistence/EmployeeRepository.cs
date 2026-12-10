@@ -25,7 +25,7 @@ namespace CarPartsAPI.Infrastructure.Persistence
 
         public async Task UpdateEmployee(Employee employee)
         {
-            await _employees.ReplaceOneAsync(e => e._Id == employee._Id, employee);
+            await _employees.ReplaceOneAsync(e => e.Id == employee.Id, employee);
         }
         
         //-----------------------------------------------------

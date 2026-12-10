@@ -10,16 +10,16 @@ namespace CarPartsAPI.Domain.Factories
         {
             return PostBuilder.Create()
                 .WithId(Guid.NewGuid().ToString())
-                .WithTitle(product._Name)
-                .WithDateTime(DateTime.Now.AddHours(1)) // skal manuelt skiftes ved sommer/vinter tid
+                .WithTitle(product.Name)
+                .WithDateTime(DateTime.Now)
                 .withProduct(ProductBuilder.Create()
-                    .WithName(product._Name)
-                    .WithPrice(product._Price)
-                    .WithState(product._ProductState)
-                    .WithVin(product._VinNumber)
-                    .WithBrand(product._Brand)
-                    .WithModel(product._Model)
-                    .WithYear(product._Year)
+                    .WithName(product.Name)
+                    .WithPrice(product.Price)
+                    .WithState(product.ProductState)
+                    .WithVin(product.VinNumber)
+                    .WithBrand(product.Brand)
+                    .WithModel(product.Model)
+                    .WithYear(product.Year)
                     .Build())
                 .Build();
         }

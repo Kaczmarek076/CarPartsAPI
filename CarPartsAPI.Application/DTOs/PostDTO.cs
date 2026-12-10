@@ -15,10 +15,10 @@ namespace CarPartsAPI.Application.DTOs
 
         public PostDTO(Post post)
         {
-            _Id = post._Id;
-            _Title = post._Title;
-            _DateTime = post._DateTime;
-            _Product = post._Product;
+            _Id = post.Id;
+            _Title = post.Title;
+            _DateTime = post.DateTime;
+            _Product = post.Product;
         }
 
     }
