@@ -2,7 +2,6 @@ using CarPartsAPI.Application;
 using CarPartsAPI.Infrastructure;
 using CarPartsAPI.Server.Configuration;
 using CarPartsAPI.Server.Endpoints;
-using Microsoft.Extensions.FileProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +22,10 @@ if (app.Environment.IsDevelopment())
 app.UseCors("FlutterPolicy");
 app.UseAuthentication();
 app.UseAuthorization();
-app.MapUserEndpoints();
+
+app.MapEmployeeEndpoints();
+app.MapPostEndpoints();
+app.MapStatisticsEnpoints();
+app.MapAuthenticationEndpoints();
 
 app.Run();

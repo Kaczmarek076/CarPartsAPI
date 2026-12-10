@@ -6,21 +6,24 @@ using CarPartsAPI.Application.UseCases;
 
 namespace CarPartsAPI.Server.Endpoints
 {
-    internal class PostEndpoints
+    public static class PostEndpoints
     {
-
-
-        endpoints.MapPost("/testPost", async(CreatePost createPost, ProductDTO productDto) =>
+        public static IEndpointRouteBuilder MapPostEndpoints(this IEndpointRouteBuilder endpoints)
+        {
+            endpoints.MapPost("/testPost", async (CreatePost createPost, ProductDTO productDto) =>
             {
-                await createPost.Execute(productDto);            
+                await createPost.Execute(productDto);
                 return Results.Ok("Post created successfully");
             }).RequireAuthorization("standard");
 
 
-    endpoints.MapGet("/testGet", async(GetPost getPost) =>
-            {
-                var posts = await getPost.Execute();
-                return Results.Ok(posts);
-            }).RequireAuthorization("admin");
+            endpoints.MapGet("/testGet", async (GetPost getPost) =>
+                    {
+                        var posts = await getPost.Execute();
+                        return Results.Ok(posts);
+                    }).RequireAuthorization("admin");
+
+            return endpoints;
+        }
     }
 }
