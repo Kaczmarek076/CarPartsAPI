@@ -15,13 +15,13 @@ namespace CarPartsAPI.Infrastructure.Persistence
 
         public async Task<YearlyStatistics?> GetByYearAsync(int year)
         {
-            return await _statistics.Find(s => s._Year == year).FirstOrDefaultAsync();
+            return await _statistics.Find(s => s.Year == year).FirstOrDefaultAsync();
         }
 
         public async Task SaveAsync(YearlyStatistics statistics)
         {
             await _statistics.ReplaceOneAsync(
-                s => s._Year == statistics._Year,
+                s => s.Year == statistics.Year,
                 statistics,
                 new ReplaceOptions { IsUpsert = true });
         }

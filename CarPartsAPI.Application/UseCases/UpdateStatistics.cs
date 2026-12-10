@@ -13,13 +13,13 @@ namespace CarPartsAPI.Application.UseCases
             _repository = repository;
         }
 
-        public async Task Execute(PostDTO postDto)
+        public async Task Execute(Post post)
         {
-            int year = postDto._DateTime.Year;
+            int year = post.DateTime.Year;
 
             var statistics = await _repository.GetByYearAsync(year) ?? new YearlyStatistics(year);
 
-            statistics.AddPost(new Post(postDto._Id, postDto._Title, postDto._DateTime, postDto._Product));
+            statistics.AddPost(post);
 
             await _repository.SaveAsync(statistics);
         }

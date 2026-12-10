@@ -4,8 +4,6 @@ namespace CarPartsAPI.Server.Configuration
 {
     internal static class WebServiceExtensions
     {
-
-
         public static IServiceCollection AddCorsPolicy(this IServiceCollection services)
         {
             services.AddCors(options =>
