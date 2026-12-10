@@ -27,6 +27,11 @@ namespace CarPartsAPI.Infrastructure.Persistence
                 cm.AutoMap();
                 cm.SetIdMember(cm.GetMemberMap(e => e._Id));
             });
+            BsonClassMap.RegisterClassMap<YearlyStatistics>(cm =>
+            {
+                cm.AutoMap();
+                cm.SetIdMember(cm.GetMemberMap(s => s._Year));
+            });
 
 
         }

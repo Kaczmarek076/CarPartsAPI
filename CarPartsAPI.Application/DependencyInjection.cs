@@ -16,6 +16,8 @@ namespace CarPartsAPI.Application
             services.AddScoped<GetPost>();
             services.AddScoped<Login>();
             services.AddScoped<CreateEmployee>();
+            services.AddScoped<GetStatistics>();
+            services.AddScoped<UpdateStatistics>();
 
             return services;
         }
