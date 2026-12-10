@@ -20,15 +20,8 @@ namespace CarPartsAPI.Application
             //--------------------------------------------------------------
             // Registrerer vores nye UseCase til hentning af medarbejdere gennem Dependency Injection.
             services.AddScoped<GetEmployees>();
-            
-            //--------------------------------------------------------------
-            // Registrerer vores UseCase til opdatering af medarbejdere.
-            services.AddScoped<UpdateEmployee>();
 
-            //--------------------------------------------------------------
-            // Registrerer vores UseCase til sletning af medarbejdere.
-            services.AddScoped<DeleteEmployee>();
-
+         
             return services;
         }
     }

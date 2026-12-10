@@ -134,7 +134,7 @@ namespace CarPartsAPI.Server.Endpoints
 
             //------------------------NY KODE START------------------------
 
-            
+
             // Opretter en ny medarbejder.
             // Kræver, at brugeren er logget ind som administrator.
             endpoints.MapPost("/createEmployee", async (
@@ -155,175 +155,43 @@ namespace CarPartsAPI.Server.Endpoints
                     // Returnerer HTTP 400, hvis oplysningerne er ugyldige.
                     return Results.BadRequest(ex.Message);
                 }
-
             }).RequireAuthorization("admin");
 
 
-            //--------------------------------------------------------
-            // Opdaterer en eksisterende medarbejders navn
-            // og eventuelt adgangskode.
-            // Kræver, at brugeren er logget ind som administrator.
-            endpoints.MapPut("/updateEmployee/{id}", async (
-                string id,
-                UpdateEmployee updateEmployee,
-                UpdateEmployeeDTO employeeDto) =>
-            {
-                // Kontrollerer, at medarbejderens navn er angivet.
-                if (string.IsNullOrWhiteSpace(employeeDto._Name))
-                {
-                    return Results.BadRequest("Name is required");
-                }
-
-                // Sender medarbejderens ID og de nye oplysninger
-                // videre til vores UpdateEmployee UseCase.
-                var updated = await updateEmployee.Execute(id, employeeDto);
-
-                // Returnerer HTTP 404, hvis medarbejderen ikke findes.
-                if (!updated)
-                {
-                    return Results.NotFound("Employee not found");
-                }
-
-                // Returnerer HTTP 200, hvis opdateringen er gennemført.
-                return Results.Ok("Employee updated successfully");
-
-            }).RequireAuthorization("admin");
-
-
-            //--------------------------------------------------------
-            // Sletter en eksisterende medarbejder ud fra ID.
-            // Kræver, at brugeren er logget ind som administrator.
-            endpoints.MapDelete("/deleteEmployee/{id}", async (
-                string id,
-                DeleteEmployee deleteEmployee) =>
-            {
-                // Sender medarbejderens ID videre
-                // til vores DeleteEmployee UseCase.
-                var deleted = await deleteEmployee.Execute(id);
-
-                // Returnerer HTTP 404, hvis medarbejderen ikke findes.
-                if (!deleted)
-                {
-                    return Results.NotFound("Employee not found");
-                }
-
-                // Returnerer HTTP 200, hvis medarbejderen er slettet.
-                return Results.Ok("Employee deleted successfully");
-
-            }).RequireAuthorization("admin");
-
-
-            //------------------------NY KODE SLUT-------------------------
-            
             //------------------------MIDLERTIDIG AVALONIA TEST START------------------------
 
-// Midlertidigt endpoint til oprettelse af medarbejdere i Avalonia.
-// Skal fjernes, når login og authorization fungerer.
-endpoints.MapPost("/testCreateEmployeeAvalonia", async (
-    CreateEmployee createEmployee,
-    EmployeeDTO employeeDto,
-    IWebHostEnvironment environment,
-    HttpContext context) =>
-{
-    // Endpointet må kun anvendes under lokal udvikling.
-    if (!environment.IsDevelopment() ||
-        context.Connection.RemoteIpAddress is not { } ip ||
-        !System.Net.IPAddress.IsLoopback(ip))
-    {
-        return Results.NotFound();
-    }
+            // Midlertidigt endpoint til oprettelse af medarbejdere i Avalonia.
+            // Skal fjernes, når login og authorization fungerer.
+            endpoints.MapPost("/testCreateEmployeeAvalonia", async (
+                CreateEmployee createEmployee,
+                EmployeeDTO employeeDto,
+                IWebHostEnvironment environment,
+                HttpContext context) =>
+            {
+                // Endpointet må kun anvendes under lokal udvikling.
+                if (!environment.IsDevelopment() ||
+                    context.Connection.RemoteIpAddress is not { } ip ||
+                    !System.Net.IPAddress.IsLoopback(ip))
+                {
+                    return Results.NotFound();
+                }
 
-    try
-    {
-        // Sender medarbejderens oplysninger videre
-        // til vores eksisterende CreateEmployee UseCase.
-        await createEmployee.Execute(employeeDto);
+                try
+                {
+                    // Sender medarbejderens oplysninger videre
+                    // til vores eksisterende CreateEmployee UseCase.
+                    await createEmployee.Execute(employeeDto);
 
-        // Returnerer HTTP 200, hvis medarbejderen er oprettet.
-        return Results.Ok("Employee created successfully");
-    }
-    catch (ArgumentException ex)
-    {
-        // Returnerer HTTP 400, hvis oplysningerne er ugyldige.
-        return Results.BadRequest(ex.Message);
-    }
-});
-
-
+                    // Returnerer HTTP 200, hvis medarbejderen er oprettet.
+                    return Results.Ok("Employee created successfully");
+                }
+                catch (ArgumentException ex)
+                {
+                    // Returnerer HTTP 400, hvis oplysningerne er ugyldige.
+                    return Results.BadRequest(ex.Message);
+                }
+            });
 //--------------------------------------------------------
-
-// Midlertidigt endpoint til opdatering af medarbejdere i Avalonia.
-// Skal fjernes, når login og authorization fungerer.
-endpoints.MapPut("/testUpdateEmployeeAvalonia/{id}", async (
-    string id,
-    UpdateEmployee updateEmployee,
-    UpdateEmployeeDTO employeeDto,
-    IWebHostEnvironment environment,
-    HttpContext context) =>
-{
-    // Endpointet må kun anvendes under lokal udvikling.
-    if (!environment.IsDevelopment() ||
-        context.Connection.RemoteIpAddress is not { } ip ||
-        !System.Net.IPAddress.IsLoopback(ip))
-    {
-        return Results.NotFound();
-    }
-
-    // Kontrollerer, at medarbejderens navn er angivet.
-    if (string.IsNullOrWhiteSpace(employeeDto._Name))
-    {
-        return Results.BadRequest("Name is required");
-    }
-
-    // Sender medarbejderens ID og de nye oplysninger
-    // videre til vores UpdateEmployee UseCase.
-    var updated = await updateEmployee.Execute(id, employeeDto);
-
-    // Returnerer HTTP 404, hvis medarbejderen ikke findes.
-    if (!updated)
-    {
-        return Results.NotFound("Employee not found");
-    }
-
-    // Returnerer HTTP 200, hvis opdateringen er gennemført.
-    return Results.Ok("Employee updated successfully");
-});
-
-
-//--------------------------------------------------------
-
-// Midlertidigt endpoint til sletning af medarbejdere i Avalonia.
-// Skal fjernes, når login og authorization fungerer.
-endpoints.MapDelete("/testDeleteEmployeeAvalonia/{id}", async (
-    string id,
-    DeleteEmployee deleteEmployee,
-    IWebHostEnvironment environment,
-    HttpContext context) =>
-{
-    // Endpointet må kun anvendes under lokal udvikling.
-    if (!environment.IsDevelopment() ||
-        context.Connection.RemoteIpAddress is not { } ip ||
-        !System.Net.IPAddress.IsLoopback(ip))
-    {
-        return Results.NotFound();
-    }
-
-    // Sender medarbejderens ID videre
-    // til vores DeleteEmployee UseCase.
-    var deleted = await deleteEmployee.Execute(id);
-
-    // Returnerer HTTP 404, hvis medarbejderen ikke findes.
-    if (!deleted)
-    {
-        return Results.NotFound("Employee not found");
-    }
-
-    // Returnerer HTTP 200, hvis medarbejderen er slettet.
-    return Results.Ok("Employee deleted successfully");
-});
-
-
-//------------------------MIDLERTIDIG AVALONIA TEST SLUT------------------------
 
 
             /*
