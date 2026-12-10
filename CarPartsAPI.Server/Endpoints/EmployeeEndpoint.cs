@@ -54,7 +54,7 @@ namespace CarPartsAPI.Server.Endpoints
             }).RequireAuthorization("admin");
 
 
-            endpoints.MapPut("/updateEmployee/{id}", async (string id, UpdateEmployeeDTO employeeDto, UpdateEmployee updateEmployee, HttpContext context) =>
+            endpoints.MapPut("/updateEmployee", async (string id, UpdateEmployeeDTO employeeDto, UpdateEmployee updateEmployee, HttpContext context) =>
             {
                 try
                 {

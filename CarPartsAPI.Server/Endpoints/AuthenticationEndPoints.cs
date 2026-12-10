@@ -46,9 +46,7 @@ namespace CarPartsAPI.Server.Endpoints
                 await ctx.SignOutAsync("token");
                 Console.WriteLine("User logged out.");
                 return Results.Ok("Logout success");
-
             });
-
 
 
             return endpoints;
