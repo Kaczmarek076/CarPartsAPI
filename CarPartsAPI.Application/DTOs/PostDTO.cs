@@ -9,7 +9,7 @@ namespace CarPartsAPI.Application.DTOs
         public string _Id { get; set; }
         public string _Title { get; set; }
         public DateTime _DateTime { get; set; }
-        public Product _Product { get; set; }
+        public ProductDTO _Product { get; set; }
 
         public PostDTO() { }
 
@@ -18,7 +18,10 @@ namespace CarPartsAPI.Application.DTOs
             _Id = post.Id;
             _Title = post.Title;
             _DateTime = post.DateTime;
-            _Product = post.Product;
+            //_Product = post.Product;
+            
+            // Konverterer produktet fra Domain til ProductDTO.
+            _Product = new ProductDTO(post.Product);
         }
 
     }
