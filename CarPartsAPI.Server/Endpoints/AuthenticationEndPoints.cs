@@ -14,10 +14,7 @@ namespace CarPartsAPI.Server.Endpoints
         public static IEndpointRouteBuilder MapAuthenticationEndpoints(
             this IEndpointRouteBuilder endpoints)
         {
-            endpoints.MapPost("/Login", async (
-                EmployeeCredentialsDTO request,
-                Login login,
-                HttpContext context) =>
+            endpoints.MapPost("/login", async (EmployeeCredentialsDTO request, Login login, HttpContext context) =>
             {
                 var employee = await login.FindEmployee(request);
 
@@ -26,9 +23,7 @@ namespace CarPartsAPI.Server.Endpoints
 
                 Console.WriteLine("Employee logged in successfully.");
 
-                string userType = employee.Role == EmployeeRoles.admin
-                    ? "admin"
-                    : "standard";
+                string userType = employee.Role == EmployeeRoles.admin? "admin" : "standard";
 
                 var claims = new List<Claim>
                 {
@@ -42,8 +37,7 @@ namespace CarPartsAPI.Server.Endpoints
 
                 await context.SignInAsync("token", principal);
 
-                Console.WriteLine(
-                    $"Auth cookie emitted: {context.Response.Headers.ContainsKey("Set-Cookie")}");
+                Console.WriteLine($"Auth cookie emitted: {context.Response.Headers.ContainsKey("Set-Cookie")}");
 
                 return Results.Ok("Login successful");
             });

@@ -5,12 +5,19 @@ using CarPartsAPI.Application.UseCases;
 
 namespace CarPartsAPI.Server.Endpoints
 {
+    /// <summary>
+    /// 
+    /// </summary>
     public static class StatisticsEndpoints
     {
-
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="endpoints"></param>
+        /// <returns></returns>
         public static IEndpointRouteBuilder MapStatisticsEnpoints(this IEndpointRouteBuilder endpoints)
         {
-            endpoints.MapGet("/testGetStats", async (GetStatistics getStats) =>
+            endpoints.MapGet("/getStatistics", async (GetStatistics getStats) =>
             {
                 var stats = await getStats.Execute();
                 return Results.Ok(stats);

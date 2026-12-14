@@ -10,43 +10,20 @@ namespace CarPartsAPI.Server.Endpoints
         public static IEndpointRouteBuilder MapEmployeeEndpoints(
             this IEndpointRouteBuilder endpoints)
         {
-            
-            // ------- ved ikke om den skal med eller ej--------------
-            
-            endpoints.MapPost("/TestEmployee", async (
-                CreateEmployee createEmployee,
-                EmployeeDTO employeeDto) =>
-            {
-                await createEmployee.Execute(employeeDto);
-
-                Console.WriteLine(employeeDto.ToString());
-
-                return Results.Ok("Employee created successfully");
-            });
-            
-
-            
-            //---------------- Hent medarbejdere ----------------
-
             // Henter alle medarbejdere.
             // Kræver, at brugeren er logget ind som administrator.
-            endpoints.MapGet("/getEmployees", async (
-                GetEmployees getEmployees) =>
+            endpoints.MapGet("/getEmployees", async (GetEmployees getEmployees) =>
             {
                 var employees = await getEmployees.Execute();
 
                 return Results.Ok(employees);
-
             }).RequireAuthorization("admin");
 
 
-            //---------------- Opret medarbejder ----------------
 
             // Opretter en ny medarbejder.
             // Kræver, at brugeren er logget ind som administrator.
-            endpoints.MapPost("/createEmployee", async (
-                CreateEmployee createEmployee,
-                EmployeeDTO employeeDto) =>
+            endpoints.MapPost("/createEmployee", async (CreateEmployee createEmployee, EmployeeDTO employeeDto) =>
             {
                 try
                 {
@@ -62,7 +39,6 @@ namespace CarPartsAPI.Server.Endpoints
                     // Returnerer HTTP 400, hvis oplysningerne er ugyldige.
                     return Results.BadRequest(ex.Message);
                 }
-
             }).RequireAuthorization("admin");
 
 
@@ -118,10 +94,7 @@ namespace CarPartsAPI.Server.Endpoints
 
             // Sletter en eksisterende medarbejder ud fra ID.
             // Kræver, at brugeren er logget ind som administrator.
-            endpoints.MapDelete("/deleteEmployee/{id}", async (
-                string id,
-                DeleteEmployee deleteEmployee,
-                HttpContext context) =>
+            endpoints.MapDelete("/deleteEmployee/{id}", async (string id, DeleteEmployee deleteEmployee, HttpContext context) =>
             {
                 try
                 {
