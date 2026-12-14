@@ -3,36 +3,43 @@ using CarPartsAPI.Application.Interfaces;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-// ny klasse bygget op på samme mode som getpost
-
 namespace CarPartsAPI.Application.UseCases
 {
+    /// <summary>
+    /// Use case for retrieving all employees.
+    /// </summary>
     public class GetEmployees
     {
         private readonly IEmployeeRepository _repository;
 
-        // Constructor injection.
-        // Modtager repository gennem Dependency Injection.
+        /// <summary>
+        /// Initializes the get-employees use case.
+        /// </summary>
+        /// <param name="repository">The repository used to retrieve employees.</param>
         public GetEmployees(IEmployeeRepository repository)
         {
             _repository = repository;
         }
 
-        // Henter alle medarbejdere fra repository.
+
+
+
+        /// <summary>
+        /// Retrieves all employees and maps each one to a read DTO.
+        /// </summary>
+        /// <returns>
+        /// A task that resolves to a list of employee DTOs, or an empty list if there are no employees.
+        /// </returns>
         public async Task<List<EmployeeReadDTO>> Execute()
         {
             var employees = await _repository.GetEmployees();
-
-            // Opretter en liste til vores DTO-objekter.
             var employeeDtos = new List<EmployeeReadDTO>();
 
-            // Konverterer hver Employee Entity til en DTO.
             foreach (var employee in employees)
             {
                 employeeDtos.Add(new EmployeeReadDTO(employee));
             }
 
-            
             return employeeDtos;
         }
     }

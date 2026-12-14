@@ -5,8 +5,16 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace CarPartsAPI.Application
 {
+    /// <summary>
+    /// Registers the application layer's factories and use cases with the dependency injection container.
+    /// </summary>
     public static class DependencyInjection
     {
+        /// <summary>
+        /// Adds the application layer's services to the service collection.
+        /// </summary>
+        /// <param name="services">The service collection to register the services with.</param>
+        /// <returns>The same service collection, to allow call chaining.</returns>
         public static IServiceCollection AddApplication(this IServiceCollection services)
         {
             services.AddSingleton<IPostFactory, PostFactory>();
@@ -14,21 +22,16 @@ namespace CarPartsAPI.Application
 
             services.AddScoped<CreatePost>();
             services.AddScoped<GetPost>();
+
             services.AddScoped<Login>();
             services.AddScoped<CreateEmployee>();
-            
-            //--------------------------------------------------------------
-            // Registrerer vores nye UseCase til hentning af medarbejdere gennem Dependency Injection.
             services.AddScoped<GetEmployees>();
-            // Registrerer UseCase til opdatering af medarbejdere.
             services.AddScoped<UpdateEmployee>();
+            services.AddScoped<DeleteEmployee>();
+
             services.AddScoped<GetStatistics>();
             services.AddScoped<UpdateStatistics>();
 
-            // Registrerer UseCase til sletning af medarbejdere.
-            services.AddScoped<DeleteEmployee>();
-
-         
             return services;
         }
     }

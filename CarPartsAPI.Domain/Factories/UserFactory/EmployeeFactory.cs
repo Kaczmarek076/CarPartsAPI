@@ -4,6 +4,9 @@ using CarPartsAPI.Domain.Enums;
 
 namespace CarPartsAPI.Domain.Factories
 {
+    /// <summary>
+    /// Creates <see cref="Employee"/> instances, assigning each a newly generated ID.
+    /// </summary>
     public class EmployeeFactory : IEmployeeFactory
     {
         public Employee CreateEmployee(string name, EmployeeRoles role, string username, string password, string street, string city, string postalCode)

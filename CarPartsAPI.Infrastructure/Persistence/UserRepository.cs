@@ -1,30 +1,40 @@
-﻿
-using CarPartsAPI.Application.Interfaces;
+﻿using CarPartsAPI.Application.Interfaces;
 using CarPartsAPI.Domain.Entities;
 using MongoDB.Driver;
 
 namespace CarPartsAPI.Infrastructure.Persistence
 {
+    /// <summary>
+    /// Stores and retrieves <see cref="Employee"/> documents in the MongoDB "Employees" collection.
+    /// </summary>
     internal class UserRepository : IUserRepository
     {
-        
-   
-        private readonly IMongoCollection<Employee> employees;
+        private readonly IMongoCollection<Employee> _employees;
 
 
+        /// <summary>
+        /// Initializes the repository.
+        /// </summary>
+        /// <param name="database">The MongoDB database that contains the "Employees" collection.</param>
         public UserRepository(IMongoDatabase database)
         {
-            employees = database.GetCollection<Employee>("Employees");
+            _employees = database.GetCollection<Employee>("Employees");
         }
 
+
+
+        /// <inheritdoc />
         public async Task AddEmployee(Employee employee)
         {
-            await employees.InsertOneAsync(employee);
+            await _employees.InsertOneAsync(employee);
         }
 
+
+
+        /// <inheritdoc />
         public async Task<List<Employee>> GetEmployees()
         {
-            return await employees.Find(_ => true).ToListAsync();
+            return await _employees.Find(_ => true).ToListAsync();
         }
     }
 }

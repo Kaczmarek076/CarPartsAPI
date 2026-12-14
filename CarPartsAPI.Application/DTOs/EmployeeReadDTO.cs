@@ -3,36 +3,37 @@ using CarPartsAPI.Domain.Enums;
 
 namespace CarPartsAPI.Application.DTOs
 {
+    /// <summary>
+    /// Represents employee data exposed to API clients.
+    /// </summary>
     public class EmployeeReadDTO
     {
-        // Medarbejderens unikke ID.
         public string _Id { get; set; }
-
-        // Medarbejderens fulde navn.
         public string _Name { get; set; }
-
-        // Medarbejderens rolle i systemet.
-        public EmployeeRoles _Role { get; set; }
-
-        // Medarbejderens brugernavn.
         public string _Username { get; set; }
-
-        // Medarbejderens adgangskode.
         public string _Password { get; set; }
 
-        // Medarbejderens adresse.
+        /// <summary>
+        /// Gets or sets the employee's address.
+        /// </summary>
         public AddressDTO _Address { get; set; }
+        /// <summary>
+        /// Gets or sets the employee's role in the system.
+        /// </summary>
+        public EmployeeRoles _Role { get; set; }
 
-        // Constructor, som konverterer en Employee Entity
-        // til en DTO, der kan sendes til klienten.
+
+
+        /// <summary>
+        /// Initializes an employee read DTO from an employee domain entity.
+        /// </summary>
+        /// <param name="employee">The employee entity to convert.</param>
         public EmployeeReadDTO(Employee employee)
         {
             _Id = employee.Id;
             _Name = employee.Name;
             _Role = employee.Role;
             _Username = employee.Credentials.Username;
-
-            // Henter medarbejderens eksisterende adgangskode.
             _Password = employee.Credentials.Password;
 
             _Address = new AddressDTO

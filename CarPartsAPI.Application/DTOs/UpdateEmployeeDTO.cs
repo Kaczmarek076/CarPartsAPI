@@ -2,22 +2,23 @@
 
 namespace CarPartsAPI.Application.DTOs
 {
+    /// <summary>
+    /// Contains the employee fields that can be updated.
+    /// </summary>
     public class UpdateEmployeeDTO
     {
-        // Medarbejderens fulde navn.
         public string _Name { get; set; } = string.Empty;
-
-        // Medarbejderens brugernavn.
         public string _Username { get; set; } = string.Empty;
-
-        // Medarbejderens adgangskode.
-        // Null eller tom betyder, at adgangskoden ikke ændres.
         public string? _Password { get; set; }
 
-        // Medarbejderens rolle i systemet.
+        /// <summary>
+        /// Gets or sets the employee's role in the system.
+        /// </summary>
         public EmployeeRoles _Role { get; set; }
 
-        // Medarbejderens adresse.
+        /// <summary>
+        /// Gets or sets the employee's address.
+        /// </summary>
         public AddressDTO _Address { get; set; } = new AddressDTO();
     }
 }

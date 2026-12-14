@@ -1,66 +1,78 @@
-﻿using Microsoft.Extensions.Options;
-
-namespace CarPartsAPI.Server.Configuration
+﻿namespace CarPartsAPI.Server.Configuration
 {
+    /// <summary>
+    /// Extension methods that register the web server's CORS and authentication services.
+    /// </summary>
     internal static class WebServiceExtensions
     {
+        private const string AuthScheme = "token";
+
+
+        /// <summary>
+        /// Adds the "FlutterPolicy" CORS policy, which allows the front-end app to call the API with cookies.
+        /// </summary>
+        /// <param name="services">The service collection to register the policy with.</param>
+        /// <returns>The same service collection, to allow call chaining.</returns>
         public static IServiceCollection AddCorsPolicy(this IServiceCollection services)
         {
             services.AddCors(options =>
-              {
-                  options.AddPolicy("FlutterPolicy", policy =>
-                  {
-                      policy
-                          // Tillader requests fra vores Flutter-applikation.
-                          .WithOrigins(
-                                "http://localhost:52563",
-                                "http://localhost:5000",
-                                "http://localhost:3000",
-                                "http://localhost:5173"
-                          )
+            {
+                options.AddPolicy("FlutterPolicy", policy =>
+                {
+                    // Local development origins only; production origins must be added before deployment.
+                    policy
+                        .WithOrigins(
+                            "http://localhost:52563",
+                            "http://localhost:5000",
+                            "http://localhost:3000",
+                            "http://localhost:5173")
+                        .AllowAnyMethod()
+                        .AllowAnyHeader()
+                        .AllowCredentials();
+                });
+            });
 
-                          // Tillader forskellige HTTP-metoder, såsom GET og POST.
-                          .AllowAnyMethod()
-
-                          // Tillader de nødvendige HTTP-headers.
-                          .AllowAnyHeader()
-                          .AllowCredentials();
-                  });
-              });
             return services;
         }
 
-        private const String AuthScheme = "token";
 
+
+        /// <summary>
+        /// Adds cookie authentication and the "standard" and "admin" authorization policies.
+        /// </summary>
+        /// <remarks>
+        /// The login expires after 20 minutes of inactivity. The policies match the "user_type" claim exactly,
+        /// so an admin does not satisfy the "standard" policy.
+        /// </remarks>
+        /// <param name="services">The service collection to register the services with.</param>
+        /// <returns>The same service collection, to allow call chaining.</returns>
         public static IServiceCollection AddCookieAuth(this IServiceCollection services)
         {
-            services.AddAuthentication("token")
-    .AddCookie("token", options =>
-    {
-        options.ExpireTimeSpan = TimeSpan.FromMinutes(20);
-        options.SlidingExpiration = true;
-        options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
-        options.Cookie.SameSite = SameSiteMode.Lax;
-    });
+            services.AddAuthentication(AuthScheme)
+                .AddCookie(AuthScheme, options =>
+                {
+                    options.ExpireTimeSpan = TimeSpan.FromMinutes(20);
+                    options.SlidingExpiration = true;
+                    options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+                    options.Cookie.SameSite = SameSiteMode.Lax;
+                });
 
             services.AddAuthorization(options =>
             {
-                 options.AddPolicy("standard", pb =>
-                 {
-                     pb.RequireAuthenticatedUser()
-                       .AddAuthenticationSchemes(AuthScheme)
-                       .RequireClaim("user_type", "standard");
-                 });
+                options.AddPolicy("standard", pb =>
+                {
+                    pb.RequireAuthenticatedUser()
+                      .AddAuthenticationSchemes(AuthScheme)
+                      .RequireClaim("user_type", "standard");
+                });
 
-                 options.AddPolicy("admin", pb =>
-                 {
-                     pb.RequireAuthenticatedUser()
-                       .AddAuthenticationSchemes(AuthScheme)
-                       .RequireClaim("user_type", "admin");
-                 });
-
-             
-             });
+                options.AddPolicy("admin", pb =>
+                {
+                    pb.RequireAuthenticatedUser()
+                      .AddAuthenticationSchemes(AuthScheme)
+                      .RequireClaim("user_type", "admin");
+                });
+            });
 
             return services;
         }

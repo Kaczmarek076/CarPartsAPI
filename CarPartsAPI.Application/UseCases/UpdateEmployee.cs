@@ -4,82 +4,66 @@ using CarPartsAPI.Domain.Enums;
 
 namespace CarPartsAPI.Application.UseCases
 {
+    /// <summary>
+    /// Use case for updating an existing employee.
+    /// </summary>
     public class UpdateEmployee
     {
         private readonly IEmployeeRepository _repository;
 
-        // Constructor injection.
-        // Modtager repository gennem Dependency Injection.
+
+        /// <summary>
+        /// Initializes the update-employee use case.
+        /// </summary>
+        /// <param name="repository">The repository used to retrieve and save employees.</param>
         public UpdateEmployee(IEmployeeRepository repository)
         {
             _repository = repository;
         }
 
-        // Opdaterer en eksisterende medarbejder ud fra ID.
-        public async Task<bool> Execute(
-            string id, UpdateEmployeeDTO employeeDto)
+
+
+        /// <summary>
+        /// Validates the update data and applies it to the employee with the given ID.
+        /// The existing password is kept unless a new one is provided.
+        /// </summary>
+        /// <param name="id">The ID of the employee to update.</param>
+        /// <param name="employeeDto">The new employee data.</param>
+        /// <returns>
+        /// A task that resolves to <c>true</c> if the employee was updated,
+        /// or <c>false</c> if no employee with that ID was found.
+        /// </returns>
+        /// <exception cref="ArgumentException">
+        /// Thrown when the ID, name, username, or address is missing, or the role is invalid.
+        /// </exception>
+        public async Task<bool> Execute(string id, UpdateEmployeeDTO employeeDto)
         {
-            // Kontrollerer, at medarbejderens ID er angivet.
-            if (string.IsNullOrWhiteSpace(id))
-                throw new ArgumentException("Employee ID is required");
+            if (string.IsNullOrWhiteSpace(id)) throw new ArgumentException("Employee ID is required");
+            if (string.IsNullOrWhiteSpace(employeeDto._Name)) throw new ArgumentException("Name is required");
+            if (string.IsNullOrWhiteSpace(employeeDto._Username)) throw new ArgumentException("Username is required");
+            if (!Enum.IsDefined(employeeDto._Role)) throw new ArgumentException("Invalid employee role");
+            if (employeeDto._Address == null) throw new ArgumentException("Address is required");
 
-            // Kontrollerer, at medarbejderens navn er angivet.
-            if (string.IsNullOrWhiteSpace(employeeDto._Name))
-                throw new ArgumentException("Name is required");
-
-            // Kontrollerer, at medarbejderens brugernavn er angivet.
-            if (string.IsNullOrWhiteSpace(employeeDto._Username))
-                throw new ArgumentException("Username is required");
-
-            // Kontrollerer, at medarbejderens rolle er gyldig.
-            if (!Enum.IsDefined(employeeDto._Role))
-                throw new ArgumentException("Invalid employee role");
-
-            // Kontrollerer, at adresseobjektet er modtaget.
-            if (employeeDto._Address == null)
-                throw new ArgumentException("Address is required");
-
-            // Henter den eksisterende medarbejder fra repository.
             var employee = await _repository.GetEmployeeById(id);
 
-            // Returnerer false, hvis medarbejderen ikke findes.
             if (employee == null)
                 return false;
 
-            // Opdaterer medarbejderens navn.
             employee.Name = employeeDto._Name;
-
-            // Opdaterer medarbejderens brugernavn.
             employee.Credentials.Username = employeeDto._Username;
-
-            // Opdaterer medarbejderens rolle.
             employee.Role = employeeDto._Role;
 
-            // Opdaterer kun adgangskoden, hvis administratoren
-            // har indtastet en adgangskode.
-            // Ellers bevares den eksisterende adgangskode.
+            // An empty password means "keep the current one".
             if (!string.IsNullOrWhiteSpace(employeeDto._Password))
-            {
-                employee.Credentials.Password =
-                    employeeDto._Password;
-            }
+                employee.Credentials.Password = employeeDto._Password;
 
-            // Opdaterer medarbejderens adresse.
-            employee.Address.Street =
-                employeeDto._Address._Street;
 
-            // Opdaterer medarbejderens by.
-            employee.Address.City =
-                employeeDto._Address._City;
+            employee.Address.Street = employeeDto._Address._Street;
+            employee.Address.City = employeeDto._Address._City;
+            employee.Address.PostalCode = employeeDto._Address._PostalCode;
 
-            // Opdaterer medarbejderens postnummer.
-            employee.Address.PostalCode =
-                employeeDto._Address._PostalCode;
-
-            // Gemmer den opdaterede medarbejder i databasen.
             await _repository.UpdateEmployee(employee);
 
-            // Returnerer true, når repository-kaldet er gennemført.
             return true;
         }
     }
